@@ -7,7 +7,6 @@
 			$post_infos           = ABPET_Function::get_all_meta( $post_id );
 			$form_data['form']    = 'inline';
 			$form_data['post_id'] = $post_id;
-			$content              = get_post_field( 'post_content', $post_id );
 			$all_dates            = ABPET_Function::date( $post_id );
 			$time_infos           = $post_infos['time_infos'] ?? [];
 			[ $all_dates, $start_date, $all_times, $start_time ] = ABPET_Function::event_schedule_selection( $all_dates, $time_infos );
@@ -24,14 +23,29 @@
 			$form_data['event_date']   = $upcoming_date;
 			$sale_continue             = $post_infos['sale_continue'] ?? 'on';
 			$is_on_sale                = ( $sale_continue === 'on' );
+			$location_text             = '';
+			if ( ABPET_Function::on_off( 'location' ) && ( $post_infos['display_location'] ?? 'on' ) === 'on' ) {
+				$locations = $post_infos['abpet_location'] ?? '';
+				if ( ! empty( $locations ) ) {
+					$loc_values = array_filter( array_map( 'trim', explode( ',', $locations ) ) );
+					$labels     = [];
+					foreach ( $loc_values as $loc ) {
+						$labels[] = ABPET_Function::location_value( $loc );
+					}
+					$location_text = implode( ', ', $labels );
+				} else {
+					$location_text = __( 'Online / TBA', 'abp-event-ticket' );
+				}
+			}
+			$total_capacity = $post_infos['capacity'] ?? 0;
 			?>
             <div id="abpet_area" class="abpet_area default_theme">
                 <div class="abp_container">
-                    <section class="hero_area">
+                    <section class="hero_area theme_card grid_400">
 						<?php ABPET_Layout::post_thumb( $post_id ); ?>
                         <div class="hero_area_body">
 							<?php ABPET_Layout::hero_kicker( $post_infos, $upcoming_date ); ?>
-                            <h1 class="post_title"><?php ABPET_Layout::title( $post_infos ); ?></h1>
+                            <h1 class="abp post_title"><?php ABPET_Layout::title( $post_infos ); ?></h1>
 							<?php ABPET_Layout::sub_title( $post_infos ); ?>
                             <div class="_f_wrap_gap_xs">
 								<?php ABPET_Layout::capacity( $post_infos );
@@ -50,98 +64,76 @@
 							<?php } ?>
                         </div>
                     </section>
-                    <section class="abpet_default_info_strip">
-                        <div class="abpet_default_info_card">
-                            <span class="abpet_default_info_icon"><i class="far fa-calendar-alt" aria-hidden="true"></i></span>
-                            <div class="abpet_default_info_text">
-                                <span class="abpet_default_info_label"><?php esc_html_e( 'Date', 'abp-event-ticket' ); ?></span>
-                                <strong><?php echo ! empty( $start_date ) ? esc_html( ABPET_Function::date_format( $start_date ) ) : esc_html__( 'TBA', 'abp-event-ticket' ); ?></strong>
-                            </div>
-                        </div>
-                        <div class="abpet_default_info_card">
-                            <span class="abpet_default_info_icon"><i class="far fa-clock" aria-hidden="true"></i></span>
-                            <div class="abpet_default_info_text">
-                                <span class="abpet_default_info_label"><?php esc_html_e( 'Time', 'abp-event-ticket' ); ?></span>
-                                <strong><?php echo ! empty( $start_time ) ? esc_html( ABPET_Function::date_format( $start_date . ' ' . $start_time ) ) : esc_html__( 'TBA', 'abp-event-ticket' ); ?></strong>
-                            </div>
-                        </div>
-						<?php
-							$location_enabled = ABPET_Function::on_off( 'location' );
-							$display_location = ( $post_infos['display_location'] ?? ABPET_Function::get_post_info( $post_id, 'display_location', 'on' ) ) === 'on';
-							if ( $location_enabled && $display_location ) {
-								?>
-                                <div class="abpet_default_info_card">
-                                    <span class="abpet_default_info_icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
-                                    <div class="abpet_default_info_text">
-                                        <span class="abpet_default_info_label"><?php echo esc_html( ABPET_Function::location_label() ); ?></span>
-                                        <strong><?php
-												$locations = ABPET_Function::get_post_info( $post_id, 'abpet_location' );
-												if ( ! empty( $locations ) ) {
-													$loc_values = array_filter( array_map( 'trim', explode( ',', $locations ) ) );
-													$labels     = [];
-													foreach ( $loc_values as $loc ) {
-														$labels[] = ABPET_Function::location_value( $loc );
-													}
-													echo esc_html( implode( ', ', $labels ) );
-												} else {
-													esc_html_e( 'Online / TBA', 'abp-event-ticket' );
-												}
-											?></strong>
+					<?php if ( sizeof( $all_dates ) > 0 ) { ?>
+                        <section class="strip_area">
+							<?php if ( ! empty( $start_date ) ) { ?>
+                                <div class="abp_strip">
+                                    <span class="strip_icon far fa-calendar-alt"></span>
+                                    <div class="strip_info">
+                                        <label class="strip_label"><?php esc_html_e( 'Date', 'abp-event-ticket' ); ?></label>
+                                        <h6 class="abp strip_text"><?php echo esc_html( ABPET_Function::date_format( $start_date ) ); ?></h6>
+                                    </div>
+                                </div>
+								<?php if ( ! empty( $start_time ) ) { ?>
+                                    <div class="abp_strip">
+                                        <span class="strip_icon"><i class="far fa-clock" aria-hidden="true"></i></span>
+                                        <div class="strip_info">
+                                            <label class="strip_label"><?php esc_html_e( 'Time', 'abp-event-ticket' ); ?></label>
+                                            <h6 class="abp strip_text"><?php echo esc_html( ABPET_Function::date_format( $start_date . ' ' . $start_time ) ); ?></h6>
+                                        </div>
+                                    </div>
+								<?php } ?>
+							<?php } ?>
+							<?php if ( ! empty( $location_text ) ) { ?>
+                                <div class="abp_strip">
+                                    <span class="strip_icon fas fa-map-marker-alt"></span>
+                                    <div class="strip_info">
+                                        <label class="strip_label"><?php echo esc_html( ABPET_Function::location_label() ); ?></label>
+                                        <h6 class="abp strip_text"><?php echo esc_html( $location_text ); ?></h6>
                                     </div>
                                 </div>
 							<?php } ?>
-						<?php
-							$capacity_enabled = ABPET_Function::on_off( 'display_capacity' );
-							$display_capacity = ( $post_infos['display_capacity'] ?? ABPET_Function::get_post_info( $post_id, 'display_capacity', 'on' ) ) === 'on';
-							if ( $capacity_enabled && $display_capacity ) {
-								?>
-                                <div class="abpet_default_info_card">
-                                    <span class="abpet_default_info_icon"><i class="fas fa-users" aria-hidden="true"></i></span>
-                                    <div class="abpet_default_info_text">
-                                        <span class="abpet_default_info_label"><?php esc_html_e( 'Attendees', 'abp-event-ticket' ); ?></span>
-                                        <strong><?php echo esc_html( ABPET_Function::get_total_qty( $post_id, $post_infos ) ?: esc_html__( 'Open', 'abp-event-ticket' ) ); ?></strong>
+							<?php if ( ABPET_Function::on_off( 'display_capacity' ) && ( $post_infos['display_capacity'] ?? 'on' ) === 'on' ) { ?>
+                                <div class="abp_strip">
+                                    <span class="strip_icon fas fa-users"></span>
+                                    <div class="strip_info">
+                                        <label class="strip_label"><?php esc_html_e( 'Attendees', 'abp-event-ticket' ); ?></label>
+                                        <h6 class="abp strip_text"><?php echo esc_html( $total_capacity > 0 ? $total_capacity : esc_html__( 'Open', 'abp-event-ticket' ) ); ?></h6>
                                     </div>
                                 </div>
 							<?php } ?>
-                    </section>
-					<?php if ( ! empty( $content ) ) { ?>
-                        <div class="the_post_content">
-							<?php echo wp_kses_post( apply_filters( 'the_content', $content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter 'the_content'. ?>
-                        </div>
+                        </section>
 					<?php } ?>
-                    <div class="abpet_default_body">
-                        <div class="abpet_default_main">
-							<?php do_action( 'abpet_timeline', $post_infos, $post_id, 'default' ); ?>
-							<?php do_action( 'abpet_map', $post_infos, $post_id, 'default' ); ?>
-							<?php do_action( 'abpet_speaker', $post_infos, $post_id, 'default' ); ?>
-							<?php do_action( 'abpet_faq', $post_infos ); ?>
-							<?php do_action( 'abpet_term_condition', $post_infos ); ?>
-                        </div>
-                        <aside class="abpet_default_sidebar">
-                            <div class="abpet_default_booking_sticky">
-                                <div class="abpet_booking">
-									<?php
-										if ( $is_on_sale ) {
-											?>
-                                            <div class="abpet_default_booking_head">
-                                                <i class="fas fa-ticket-alt" aria-hidden="true"></i>
-                                                <span><?php esc_html_e( 'Get Tickets', 'abp-event-ticket' ); ?></span>
-                                            </div>
-                                            <div class="post_top_filter">
-												<?php ABPET_Layout::start_date( $all_dates, $start_date, $all_times, $time_infos, $post_id, $start_time );
-													ABPET_Layout::start_time( $form_data ); ?>
-                                            </div>
-											<?php
-											do_action( 'abpet_registration', $post_infos, $form_data );
-										} else {
-											ABPET_Layout::layout_warning_info( 'sale_close_msg' );
-										}
-									?>
+					<?php ABPET_Layout::the_content( $post_id ); ?>
+                    <div class="default_theme_content">
+                        <div class="abpet_booking theme_card">
+                            <div class="card_head pro">
+                                <span class="fas fa-ticket-alt card_head_icon"></span>
+                                <div class="card_head_info">
+                                    <label class="card_head_label"><?php esc_html_e( 'Booking ?', 'abp-event-ticket' ); ?></label>
+                                    <h5 class="abp"><?php esc_html_e( 'Get Tickets', 'abp-event-ticket' ); ?></h5>
                                 </div>
                             </div>
-                        </aside>
+                            <div class="card_body">
+	                            <?php if ( $is_on_sale ) { ?>
+                                    <div class="_f_wrap _fj_between_gap_xs">
+			                            <?php ABPET_Layout::start_date( $all_dates, $start_date, $all_times, $time_infos, $post_id, $start_time );
+				                            ABPET_Layout::start_time( $form_data ); ?>
+                                    </div>
+                                    <div class="_divider_xs"></div>
+		                            <?php do_action( 'abpet_registration', $post_infos, $form_data );
+	                            } else {
+		                            ABPET_Layout::layout_warning_info( 'sale_close_msg' );
+	                            } ?>
+                            </div>
+                        </div>
+						<?php do_action( 'abpet_timelines', $post_infos['abpet_timeline'] ?? [] ); ?>
+						<?php do_action( 'abpet_speakers', $post_infos['speaker'] ?? '' ); ?>
+						<?php do_action( 'abpet_faq', $post_infos ); ?>
+						<?php do_action( 'abpet_term_condition', $post_infos ); ?>
+						<?php do_action( 'abpet_maps', $post_infos ); ?>
                     </div>
-					<?php do_action( 'abpet_slider', ( $post_infos['abpet_slider'] ?? [] ) ); ?>
+	                <?php do_action( 'abpet_slider', ( $post_infos['abpet_slider'] ?? [] ) ); ?>
 					<?php do_action( 'abpet_related_item', ( $post_infos['related_item'] ?? '' ), $post_id ); ?>
                 </div>
             </div>

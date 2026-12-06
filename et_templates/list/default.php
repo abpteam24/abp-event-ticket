@@ -43,11 +43,13 @@
 									<?php ABPET_Layout::title( $post_infos ); ?>
                                 </a>
                                 <div class="_divider_xxs"></div>
-								<?php
-									ABPET_Layout::brand( $post_infos, 'publish' );
-									ABPET_Layout::organizer( $post_infos, 'publish' );
-									ABPET_Layout::item_feature( $post_infos['post_feature'] ?? '' );
-									ABPET_Layout::description( $post_infos ); ?>
+                                <div class="item_body_content">
+									<?php
+										ABPET_Layout::brand( $post_infos, 'publish' );
+										ABPET_Layout::organizer( $post_infos, 'publish' );
+										ABPET_Layout::item_feature( $post_infos['post_feature'] ?? '' );
+										ABPET_Layout::description( $post_infos ); ?>
+                                </div>
                             </div>
                             <div>
                                 <div class="_divider_xxs"></div>

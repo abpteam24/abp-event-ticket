@@ -44,11 +44,11 @@
 	                                                echo $price > 0 ? wp_kses_post( wc_price( $price ) ) : esc_html__( 'Free', 'abp-event-ticket' ); ?>
                                             </span>
 		                    <?php if ( ! empty( $global_order ) ) { ?>
-                                <button type="button" class="_btn_light_theme_xxs select_post" data-post_id="<?php echo esc_attr( $post_id ); ?>">
+                                <button type="button" class="_btn_theme_xxs select_post" data-post_id="<?php echo esc_attr( $post_id ); ?>">
 				                    <?php esc_html_e( 'Book Now', 'abp-event-ticket' ); ?>
                                 </button>
 		                    <?php } else { ?>
-                                <button type="button" class="_btn_light_theme_xxs" data-href="<?php echo esc_url( $url ); ?>" data-blank="_blank">
+                                <button type="button" class="_btn_theme_xxs" data-href="<?php echo esc_url( $url ); ?>" data-blank="_blank">
 				                    <?php esc_html_e( 'Book Now', 'abp-event-ticket' ); ?>
                                 </button>
 		                    <?php } ?>

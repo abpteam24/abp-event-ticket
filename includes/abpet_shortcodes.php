@@ -15,7 +15,49 @@
 				nocache_headers();
 				ob_start();
 				if ( ! empty( $post_id ) ) {
-					do_action( 'abpet_load_details_template', $post_id );
+					$post_infos           = ABPET_Function::get_all_meta( $post_id );
+					$form_data['form']    = 'inline';
+					$form_data['post_id'] = $post_id;
+					$all_dates            = ABPET_Function::date( $post_id );
+					$time_infos           = $post_infos['time_infos'] ?? [];
+					[ $all_dates, $start_date, $all_times, $start_time ] = ABPET_Function::event_schedule_selection( $all_dates, $time_infos );
+					$upcoming_date = '';
+					if ( ! empty( $start_date ) ) {
+						$upcoming_date = ! empty( $start_time ) ? gmdate( 'Y-m-d H:i', strtotime( $start_date . ' ' . $start_time ) ) : $start_date;
+					}
+					$form_data['all_dates']    = $all_dates;
+					$form_data['all_times']    = $all_times;
+					$form_data['start_date']   = $start_date;
+					$form_data['start_time']   = $start_time;
+					$form_data['session_time'] = $start_time;
+					$form_data['event_date']   = $upcoming_date;
+					$sale_continue             = $post_infos['sale_continue'] ?? 'on';
+					$is_on_sale                = ( $sale_continue === 'on' );
+					?>
+                    <div class="abpet_area">
+                        <div class="abpet_booking theme_card">
+                            <div class="card_head pro">
+                                <span class="fas fa-ticket-alt card_head_icon"></span>
+                                <div class="card_head_info">
+                                    <label class="card_head_label"><?php esc_html_e( 'Get Tickets ?', 'abp-event-ticket' ); ?></label>
+                                    <h4 class="abp_text_center"><?php echo esc_html(get_the_title($post_id)); ?></h4>
+                                </div>
+                            </div>
+                            <div class="card_body">
+								<?php if ( $is_on_sale ) { ?>
+                                    <div class="_f_wrap _fj_between_gap_xs">
+										<?php ABPET_Layout::start_date( $all_dates, $start_date, $all_times, $time_infos, $post_id, $start_time );
+											ABPET_Layout::start_time( $form_data ); ?>
+                                    </div>
+                                    <div class="_divider_xs"></div>
+									<?php do_action( 'abpet_registration', $post_infos, $form_data );
+								} else {
+									ABPET_Layout::layout_warning_info( 'sale_close_msg' );
+								} ?>
+                            </div>
+                        </div>
+                    </div>
+					<?php
 				} else {
 					$params['all_post']     = ABPET_Query::get_post_id( $params );
 					$params['global_order'] = 'yes';
@@ -181,10 +223,11 @@
 			 *   "-speaker" / "all,-speaker"       -> every taxonomy except the listed ones
 			 *
 			 * @param mixed $value Raw shortcode attribute.
+			 *
 			 * @return array<int,string>
 			 */
 			public static function normalize_filter_taxonomies( $value ): array {
-				$all = array( 'category', 'location', 'organizer', 'brand', 'speaker' );
+				$all   = array( 'category', 'location', 'organizer', 'brand', 'speaker' );
 				$value = is_array( $value ) ? implode( ',', $value ) : (string) $value;
 				$value = strtolower( trim( $value ) );
 				if ( '' === $value || 'all' === $value || '*' === $value ) {
@@ -227,21 +270,21 @@
 				return array_values( array_intersect( $all, $included ) );
 			}
 			private static function normalize_attributes( $attribute ): array {
-				$params                     = shortcode_atts( self::default_attribute(), is_array( $attribute ) ? $attribute : array() );
-				$params['post_id']          = absint( $params['post_id'] );
-				$params['cat_id']           = absint( $params['cat_id'] );
-				$params['loc_id']           = absint( $params['loc_id'] );
-				$params['organizer_id']     = absint( $params['organizer_id'] );
-				$params['brand_id']         = absint( $params['brand_id'] );
-				$params['speaker_id']       = absint( $params['speaker_id'] );
-				$params['column']           = min( 10, max( 1, absint( $params['column'] ) ?: 3 ) );
-				$params['show']             = min( 100, max( 0, absint( $params['show'] ) ) );
-				$params['style']            = in_array( $params['style'], array( 'grid', 'list', 'missionary', 'minimal' ), true ) ? $params['style'] : 'grid';
-				$params['slider_style']     = in_array( $params['slider_style'], array( 'gallery', 'slider' ), true ) ? $params['slider_style'] : 'gallery';
-				$params['sort']             = strtoupper( (string) $params['sort'] ) === 'DESC' ? 'DESC' : 'ASC';
-				$params['pagination']       = in_array( strtolower( (string) $params['pagination'] ), array( 'no', 'false', 'off', '0' ), true ) ? 'no' : 'yes';
-				$params['pagination_style'] = in_array( $params['pagination-style'], array( 'live', 'number' ), true ) ? $params['pagination-style'] : 'live';
-				$params['filter']           = is_string( $params['filter'] ) ? sanitize_text_field( $params['filter'] ) : '';
+				$params                      = shortcode_atts( self::default_attribute(), is_array( $attribute ) ? $attribute : array() );
+				$params['post_id']           = absint( $params['post_id'] );
+				$params['cat_id']            = absint( $params['cat_id'] );
+				$params['loc_id']            = absint( $params['loc_id'] );
+				$params['organizer_id']      = absint( $params['organizer_id'] );
+				$params['brand_id']          = absint( $params['brand_id'] );
+				$params['speaker_id']        = absint( $params['speaker_id'] );
+				$params['column']            = min( 10, max( 1, absint( $params['column'] ) ?: 3 ) );
+				$params['show']              = min( 100, max( 0, absint( $params['show'] ) ) );
+				$params['style']             = in_array( $params['style'], array( 'grid', 'list', 'missionary', 'minimal' ), true ) ? $params['style'] : 'grid';
+				$params['slider_style']      = in_array( $params['slider_style'], array( 'gallery', 'slider' ), true ) ? $params['slider_style'] : 'gallery';
+				$params['sort']              = strtoupper( (string) $params['sort'] ) === 'DESC' ? 'DESC' : 'ASC';
+				$params['pagination']        = in_array( strtolower( (string) $params['pagination'] ), array( 'no', 'false', 'off', '0' ), true ) ? 'no' : 'yes';
+				$params['pagination_style']  = in_array( $params['pagination-style'], array( 'live', 'number' ), true ) ? $params['pagination-style'] : 'live';
+				$params['filter']            = is_string( $params['filter'] ) ? sanitize_text_field( $params['filter'] ) : '';
 				$params['filter_taxonomies'] = self::normalize_filter_taxonomies( $params['filter'] );
 				return $params;
 			}

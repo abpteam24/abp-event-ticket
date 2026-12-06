@@ -14,7 +14,7 @@
 			}
 			public function post_speaker( $post_infos = [] ): void {
 				if ( ABPET_Function::on_off( 'speaker' ) ) {
-					$label   = ABPET_Function::speaker_label();
+					$label = ABPET_Function::speaker_label();
 					?>
                     <div class="tab_item post_speaker" data-tabs="#abpet_speaker">
                         <h4 class="abp_color_theme_gap_xxs">🎤<?php echo esc_html( $label ); ?> <?php esc_html_e( 'Configuration', 'abp-event-ticket' ); ?></h4>
@@ -80,25 +80,25 @@
                     <div class="_divider_xs"></div>
                     <input type="hidden" name="id" value="<?php echo esc_attr( $term_id ); ?>"/>
                     <div class="group_setting">
-                        <div class="setting_item full_width">
-                            <label class="_f_equal_f_wrap">
-                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Name', 'abp-event-ticket' ); ?><sup class="_color_required">*</sup></span>
+                        <div class="setting_item">
+                            <label class="_f_wrap_fj_between_fa_center">
+                                <span><?php echo esc_html( $label ) . ' ' . esc_html__( 'Name', 'abp-event-ticket' ); ?><sup class="_color_required">*</sup></span>
                                 <input class="_form_control" name="name" value="<?php echo esc_attr( $name ); ?>" placeholder="<?php esc_attr_e( 'Name', 'abp-event-ticket' ); ?>" required/>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_name' ); ?>
                         </div>
-                        <div class="setting_item full_width">
-                            <label class="_f_equal_f_wrap">
-                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Slug (Optional)', 'abp-event-ticket' ); ?></span>
+                        <div class="setting_item">
+                            <label class="_f_wrap_fj_between_fa_center">
+                                <span><?php echo esc_html( $label ) . ' ' . esc_html__( 'Slug (Optional)', 'abp-event-ticket' ); ?></span>
                                 <input class="_form_control" name="slug" value="<?php echo esc_attr( $slug ); ?>" placeholder="<?php esc_attr_e( 'Slug', 'abp-event-ticket' ); ?>"/>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_slug' ); ?>
                         </div>
                         <div class="setting_item full_width">
-                            <label class="_f_equal_f_wrap">
-                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Bio', 'abp-event-ticket' ); ?></span>
+                            <label class="_f_wrap_fj_between_fa_center">
+                                <span><?php echo esc_html( $label ) . ' ' . esc_html__( 'Bio', 'abp-event-ticket' ); ?></span>
 								<?php
 									$editor_id = 'abpet_speaker_bio_' . $term_id;
 									wp_editor(
@@ -114,63 +114,66 @@
 									);
 								?>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_bio' ); ?>
                         </div>
-                        <div class="setting_item full_width">
-                            <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Photo', 'abp-event-ticket' ); ?></span>
-                            <div class="speaker_photo_selection">
-								<?php do_action( 'abpet_image_selection', 'meta[photo]', absint( $meta['photo'] ?? 0 ) ); ?>
+                        <div class="setting_item">
+                            <div class="_f_wrap_fj_between_fa_center">
+                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Photo', 'abp-event-ticket' ); ?></span>
+                                <div class="speaker_photo_selection">
+									<?php do_action( 'abpet_image_selection', 'meta[photo]', absint( $meta['photo'] ?? 0 ) ); ?>
+                                </div>
                             </div>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_photo' ); ?>
                         </div>
-                        <div class="setting_item full_width">
-                            <label class="_f_equal_f_wrap">
-                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Designation', 'abp-event-ticket' ); ?></span>
+                        <div class="setting_item">
+                            <label class="_f_wrap_fj_between_fa_center">
+                                <span><?php echo esc_html( $label ) . ' ' . esc_html__( 'Designation', 'abp-event-ticket' ); ?></span>
                                 <input class="_form_control" name="meta[designation]" value="<?php echo esc_attr( $meta['designation'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'e.g., CEO, CTO, Professor', 'abp-event-ticket' ); ?>"/>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_designation' ); ?>
                         </div>
-                        <div class="setting_item full_width">
-                            <label class="_f_equal_f_wrap">
-                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Company', 'abp-event-ticket' ); ?></span>
+                        <div class="setting_item">
+                            <label class="_f_wrap_fj_between_fa_center">
+                                <span><?php echo esc_html( $label ) . ' ' . esc_html__( 'Company', 'abp-event-ticket' ); ?></span>
                                 <input class="_form_control" name="meta[company]" value="<?php echo esc_attr( $meta['company'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'Company/Organization', 'abp-event-ticket' ); ?>"/>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_company' ); ?>
                         </div>
-                        <div class="setting_item full_width">
-                            <label class="_f_equal_f_wrap">
-                                <span class="abp_label"><?php echo esc_html( $label ) . ' ' . esc_html__( 'Website', 'abp-event-ticket' ); ?></span>
+                        <div class="setting_item">
+                            <label class="_f_wrap_fj_between_fa_center">
+                                <span><?php echo esc_html( $label ) . ' ' . esc_html__( 'Website', 'abp-event-ticket' ); ?></span>
                                 <input type="url" class="_form_control" name="meta[website]" value="<?php echo esc_attr( $meta['website'] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'https://example.com', 'abp-event-ticket' ); ?>"/>
                             </label>
-                            <div class="_divider_xs"></div>
+                            <div class="_divider_xxs"></div>
 							<?php ABPET_Layout::info_text( 'speaker_website' ); ?>
                         </div>
-                        <div class="setting_item full_width">
-                            <strong><?php esc_html_e( 'Social Links', 'abp-event-ticket' ); ?></strong>
-                            <div class="_divider_xxs"></div>
-							<?php
-								$social        = $meta['social'] ?? [];
-								$social_fields = [
-									'twitter'   => [ 'icon' => 'fab fa-twitter', 'label' => 'Twitter/X', 'info' => 'speaker_social_twitter' ],
-									'linkedin'  => [ 'icon' => 'fab fa-linkedin', 'label' => 'LinkedIn', 'info' => 'speaker_social_linkedin' ],
-									'facebook'  => [ 'icon' => 'fab fa-facebook', 'label' => 'Facebook', 'info' => 'speaker_social_facebook' ],
-									'instagram' => [ 'icon' => 'fab fa-instagram', 'label' => 'Instagram', 'info' => 'speaker_social_instagram' ],
-								];
-								foreach ( $social_fields as $key => $info ) { ?>
-                                    <div class="setting_item full_width _mar_t_xxs">
-                                        <label class="_f_equal_f_wrap">
-                                            <span class="abp_label"><i class="<?php echo esc_attr( $info['icon'] ); ?>"></i> <?php echo esc_html( $info['label'] ); ?></span>
-                                            <input type="url" class="_form_control" name="meta[social][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $social[ $key ] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'Profile URL', 'abp-event-ticket' ); ?>"/>
-                                        </label>
-                                        <div class="_divider_xxs"></div>
-										<?php ABPET_Layout::info_text( $info['info'] ); ?>
-                                    </div>
-								<?php } ?>
-                        </div>
+                    </div>
+                    <div class="_divider_xxs"></div>
+                    <h5 class="abp_color_theme"><?php esc_html_e( 'Social Links', 'abp-event-ticket' ); ?></h5>
+                    <div class="_divider_xxs"></div>
+                    <div class="group_setting">
+						<?php
+							$social        = $meta['social'] ?? [];
+							$social_fields = [
+								'twitter'   => [ 'icon' => 'fab fa-twitter', 'label' => 'Twitter/X', 'info' => 'speaker_social_twitter' ],
+								'linkedin'  => [ 'icon' => 'fab fa-linkedin', 'label' => 'LinkedIn', 'info' => 'speaker_social_linkedin' ],
+								'facebook'  => [ 'icon' => 'fab fa-facebook', 'label' => 'Facebook', 'info' => 'speaker_social_facebook' ],
+								'instagram' => [ 'icon' => 'fab fa-instagram', 'label' => 'Instagram', 'info' => 'speaker_social_instagram' ],
+							];
+							foreach ( $social_fields as $key => $info ) { ?>
+                                <div class="setting_item ">
+                                    <label class="_f_wrap_fj_between_fa_center">
+                                        <span><i class="<?php echo esc_attr( $info['icon'] ); ?>"></i> <?php echo esc_html( $info['label'] ); ?></span>
+                                        <input type="url" class="_form_control" name="meta[social][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $social[ $key ] ?? '' ); ?>" placeholder="<?php esc_attr_e( 'Profile URL', 'abp-event-ticket' ); ?>"/>
+                                    </label>
+                                    <div class="_divider_xxs"></div>
+									<?php ABPET_Layout::info_text( $info['info'] ); ?>
+                                </div>
+							<?php } ?>
                     </div>
                     <div class="_divider_xs"></div>
 					<?php ABPET_Layout::button_global_save( 'tax_speaker', $btn_label ); ?>

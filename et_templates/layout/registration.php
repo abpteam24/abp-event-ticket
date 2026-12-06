@@ -8,8 +8,10 @@
 			$seat_type     = $post_infos['seat_type'] ?? 'sp';
 			$seat_type     = ABPET_Function::on_off( 'sp' ) ? $seat_type : 'ticket';
 			$post_id       = absint( $post_infos['post_id'] ?? 0 );
+			$all_dates=$form_data['all_dates'] ?? [];
 			//echo '<pre>';print_r($upcoming_date);echo '</pre>';
-			if ( $sale_continue == 'on' ) { ?>
+			if ( $sale_continue == 'on' ) {
+				if ( sizeof( $all_dates ) > 0 ) {?>
                 <form action="" method="post" enctype="multipart/form-data">
                     <input type="hidden" name="post_id" value="<?php echo esc_attr( $post_id ); ?>">
                     <input type="hidden" name="event_date" value="<?php echo esc_attr( $form_data['start_date'] ?? $form_data['event_date'] ?? '' ); ?>">
@@ -19,7 +21,7 @@
                     <input type="hidden" name="min_qty" value="<?php echo esc_attr( $post_infos['min_qty'] ?? 1 ); ?>">
                     <input type="hidden" name="max_qty" value="<?php echo esc_attr( $post_infos['max_qty'] ?? '' ); ?>" data-msg="<?php echo esc_attr__( 'You can buy max ticket :', 'abp-event-ticket' ) . ' ' . esc_attr( ( $post_infos['max_qty'] ?? '' ) ); ?>">
 					<?php wp_nonce_field( 'abpet_registration_nonce' );
-						do_action( 'abpet_admin_order', $post_id ); ?>
+						do_action( 'abpet_admin_order', $form_data['booking_id'] ?? '' ); ?>
                     <div class="booking_area">
                         <div class="ticket_left">
                             <div class="ticket_content">
@@ -78,6 +80,9 @@
                     </div>
                 </form>
 				<?php
+				}else{
+                    ABPET_Layout::layout_warning_info( 'date_expire' );
+                }
 			} else {
 				ABPET_Layout::layout_warning_info( 'sale_close_msg' );
 			}

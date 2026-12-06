@@ -2,7 +2,7 @@
 	if ( ! defined( 'ABSPATH' ) ) {
 		exit; // Exit if accessed directly
 	}
-if ( ! class_exists( 'ABPET_My_Account' ) ) {
+	if ( ! class_exists( 'ABPET_My_Account' ) ) {
 		class ABPET_My_Account {
 			const ENDPOINT = 'abpet-bookings';
 			public function __construct() {
@@ -44,8 +44,8 @@ if ( ! class_exists( 'ABPET_My_Account' ) ) {
 				?>
                 <div class="abpet_area abpet_my_account">
                     <h4><?php
-						/* translators: %s: booking post type label. */
-						echo esc_html( sprintf( esc_html__( 'My %s Bookings', 'abp-event-ticket' ), ABPET_Function::label() ) ); ?></h4>
+							/* translators: %s: booking post type label. */
+							echo esc_html( sprintf( esc_html__( 'My %s Bookings', 'abp-event-ticket' ), ABPET_Function::label() ) ); ?></h4>
                     <div class="_divider_xs"></div>
 					<?php
 						if ( ! $user_id ) {
@@ -103,12 +103,10 @@ if ( ! class_exists( 'ABPET_My_Account' ) ) {
 				?>
                 <div class="_section_card _mar_b">
                     <div class="_fj_between">
-                        <div>
-                            <h5 style="margin:0 0 4px;"><?php ABPET_Layout::title( array( 'post_id' => $post_id ) ); ?></h5>
-                            <p style="margin:0;" class="abp_color_gray">#<?php echo esc_html( $booking_item['order_id'] ?? '' ); ?> - <?php echo esc_html( ABPET_Function::date_format( $created_at ) ); ?></p>
-                        </div>
+                        <h5 class="abp_color_theme_gap_xs"><?php ABPET_Layout::title( array( 'post_id' => $post_id ) ); ?></h5>
                         <span class="abp_tag"><?php echo esc_html( ABPET_Layout::status_text( $order_status ) ); ?></span>
                     </div>
+                    <p class="abp_color_gray">#<?php echo esc_html( $booking_item['order_id'] ?? '' ); ?> - <?php echo esc_html( ABPET_Function::date_format( $created_at ) ); ?></p>
                     <div class="_divider_xs"></div>
                     <ul class="abp">
 						<?php if ( ! empty( $event_date ) ) { ?>
@@ -120,27 +118,20 @@ if ( ! class_exists( 'ABPET_My_Account' ) ) {
                     </ul>
 					<?php if ( ! empty( $ticket_infos ) ) { ?>
                         <div class="_divider_xs"></div>
-                        <div class="_group_content">
-							<?php ABPET_Layout::ticket_info( $ticket_infos, $post_id, $seat_type, $sp_id ); ?>
-                        </div>
+						<?php ABPET_Layout::ticket_info( $ticket_infos, $post_id, $seat_type, $sp_id ); ?>
 					<?php } ?>
 					<?php if ( $show_additional_info ) { ?>
                         <div class="_divider_xs"></div>
-                        <div class="_group_content">
-							<?php ABPET_Layout::additional_info( $additional_infos ); ?>
-                        </div>
+						<?php ABPET_Layout::additional_info( $additional_infos ); ?>
 					<?php } ?>
 					<?php if ( $show_client_info ) { ?>
                         <div class="_divider_xs"></div>
-                        <div class="_group_content">
-							<?php ABPET_Layout::client_info( $passenger_infos ); ?>
-                        </div>
+						<?php ABPET_Layout::client_info( $passenger_infos ); ?>
 					<?php } ?>
                     <div class="_divider_xs"></div>
-                    <p style="margin:0;"><strong><?php esc_html_e( 'Total', 'abp-event-ticket' ); ?></strong> : <?php echo $total > 0 ? wp_kses_post( function_exists( 'wc_price' ) ? wc_price( $total ) : number_format_i18n( $total, 2 ) ) : esc_html__( 'FREE', 'abp-event-ticket' ); ?></p>
+                    <p class="abp"><strong><?php esc_html_e( 'Total', 'abp-event-ticket' ); ?></strong> : <?php echo $total > 0 ? wp_kses_post( function_exists( 'wc_price' ) ? wc_price( $total ) : number_format_i18n( $total, 2 ) ) : esc_html__( 'FREE', 'abp-event-ticket' ); ?></p>
 					<?php do_action( 'abpet_my_account_partial_payment', $booking_item ); ?>
-                    <div class="_divider_xs"></div>
-                    <div class="_fj_start _f_wrap_gap_xxs">
+                    <div class="_fj_between_gap_xs">
 						<?php do_action( 'abpet_my_account_booking_actions', $booking_item ); ?>
                     </div>
                 </div>

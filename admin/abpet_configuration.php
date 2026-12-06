@@ -212,7 +212,7 @@
                 $contact = apply_filters('abpet_contact_after', array(
                     array('id' => 'abpet_slider', 'icon' => 'fas fa-photo-video', 'menu' => __('Slider', 'abp-event-ticket')),
                     array('id' => 'abpet_contact', 'icon' => 'fas fa-id-card-alt', 'menu' => __('Contact Information', 'abp-event-ticket')),
-                    array('id' => 'abpet_css_var', 'icon' => 'fas fa-drafting-compass', 'menu' => __('CSS Property', 'abp-event-ticket')),
+                    array('id' => 'abpet_css_var', 'icon' => 'fa fa-heading', 'menu' => __('Typography', 'abp-event-ticket')),
                 ));
                 return array_merge($configuration, $contact);
             }
@@ -654,7 +654,7 @@
                             'label' => __('Base Color', 'abp-event-ticket'),
                             'desc' => __('Pick the primary corporate core signature theme color for accents, links, and buttons.', 'abp-event-ticket'),
                             'type' => 'color',
-                            'default' => '#95951c'
+                            'default' => '#0e7490'
                         ),
                         array(
                             'name' => 'color_theme_alternate',
@@ -665,7 +665,7 @@
                         ),
                         array(
                             'name' => 'color_default',
-                            'label' => __('Default Color', 'abp-event-ticket'),
+                            'label' => __('Default Text Color', 'abp-event-ticket'),
                             'desc' => __('Establish the primary body text typography canvas hexadecimal hex color code.', 'abp-event-ticket'),
                             'type' => 'color',
                             'default' => '#303030'
@@ -751,32 +751,20 @@
                             'validation' => 'validation_number'
                         ),
                         array(
-                            'name' => 'color_button',
-                            'label' => __('Button Text Color', 'abp-event-ticket'),
-                            'desc' => __('Pick a default foreground color shade for interactive typography labels inside button boundaries.', 'abp-event-ticket'),
-                            'type' => 'color',
-                            'default' => '#FFF'
+                            'name' => 'fs_small',
+                            'label' => __('Small Font Size', 'abp-event-ticket'),
+                            'desc' => __('Specify the responsive scaling text size applied directly to interactive call-to-action control items.', 'abp-event-ticket'),
+                            'type' => 'number',
+                            'default' => '11',
+                            'validation' => 'validation_number'
                         ),
                         array(
-                            'name' => 'bg_button',
-                            'label' => __('Button Background Color', 'abp-event-ticket'),
-                            'desc' => __('Set the default fill backdrop hexadecimal color value for transactional action trigger containers.', 'abp-event-ticket'),
-                            'type' => 'color',
-                            'default' => '#222'
-                        ),
-                        array(
-                            'name' => 'color_warning',
-                            'label' => __('Warning Color', 'abp-event-ticket'),
-                            'desc' => __('Define the system default color block layout rule reserved for error outputs, alerts, or pending notices.', 'abp-event-ticket'),
-                            'type' => 'color',
-                            'default' => '#E67C30'
-                        ),
-                        array(
-                            'name' => 'bg_section',
-                            'label' => __('Section Background Color', 'abp-event-ticket'),
-                            'desc' => __('Determine the fallback structural base background color applied to global layout wrapper segment panels.', 'abp-event-ticket'),
-                            'type' => 'color',
-                            'default' => '#FAFCFE'
+                            'name' => 'gap',
+                            'label' => __('Margin/Pagging/Gap', 'abp-event-ticket'),
+                            'desc' => __('Default = Base value. Used for standard spacing across margin, padding, and gap. Large = 2× Default; Small = ½ Default.', 'abp-event-ticket'),
+                            'type' => 'number',
+                            'default' => '10',
+                            'validation' => 'validation_number'
                         ),
                     )
                 ));

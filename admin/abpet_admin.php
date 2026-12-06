@@ -36,24 +36,17 @@
 				?>
                 <div class="abpet_area  abpet_admin">
                     <div class="admin_head ">
-                        <div class="head_brand">
-                            <div class="brand_icon _all_center"><?php ABPET_Layout::image_icon( $icon ); ?></div>
-                            <div class="_fd_column">
-                                <h4 class="abp"><?php echo esc_html( $label ); ?></h4>
-                                <span class="brand_version"><?php echo esc_html( ABPET_VERSION ); ?></span>
-                            </div>
-                        </div>
-                        <div class="_group_content">
+                        <div class="menu_list">
                             <a href="<?php echo esc_url( add_query_arg( 'tab', 'dashboard' ) ); ?>" class="_btn_xs <?php echo esc_attr( $active_tab == 'dashboard' ? 'abp_active' : '' ); ?>"><span>📊</span><?php esc_html_e( 'Dashboard', 'abp-event-ticket' ); ?></a>
                             <a href="<?php echo esc_url( ABPET_Function::build_url( 'posts' ) ); ?>" class="_btn_xs post_tab <?php echo esc_attr( $active_tab == 'posts' ? 'abp_active' : '' ); ?>">
 								<?php ABPET_Layout::image_icon( $icon );
 									echo esc_html( $label ) . ' ' . esc_html__( 'Lists', 'abp-event-ticket' ); ?>
-                                <sup class="_color_theme">( <?php echo esc_html( $total_post ); ?> )</sup>
+                                <sup>( <?php echo esc_html( $total_post ); ?> )</sup>
                             </a>
                             <a href="<?php echo esc_url( ABPET_Function::build_url( 'orders' ) ); ?>" class="_btn_xs <?php echo esc_attr( $active_tab == 'orders' ? 'abp_active' : '' ); ?>">
 								<?php ABPET_Static::svg( 'order' );
 									esc_html_e( 'Orders', 'abp-event-ticket' ); ?>
-                                <sup class="_color_theme">( <?php echo esc_html( $total_order ); ?> )</sup>
+                                <sup>( <?php echo esc_html( $total_order ); ?> )</sup>
                             </a>
                             <a href="<?php echo esc_url( ABPET_Function::build_url( 'sp' ) ); ?>" class="_btn_xs  <?php echo esc_attr( $active_tab == 'sp' ? 'abp_active' : '' ); ?>">
 								<?php ABPET_Static::svg( 'seat' );
@@ -68,19 +61,14 @@
                                 <span>📘</span><?php esc_html_e( 'Documentation', 'abp-event-ticket' ); ?>
                             </a>
 							<?php do_action( 'abpet_add_admin_menu_tab', $active_tab ); ?>
+	                        <?php if ( ABPET_WC == 2 ) { ?>
+                                    <button type="button" class="_btn_xs" data-href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . ABPET_Function::get_cpt() ) ); ?>" data-blank="_blank">
+				                        <?php ABPET_Static::svg( 'plus' );
+					                        echo esc_html( $label ); ?>
+                                    </button>
+	                        <?php } ?>
                         </div>
-						<?php if ( ABPET_WC == 2 ) { ?>
-                            <div class="_group_content">
-                                <button type="button" class="_btn_xs" data-href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . ABPET_Function::get_cpt() ) ); ?>" data-blank="_blank">
-									<?php ABPET_Static::svg( 'plus' );
-										echo esc_html( $label ); ?>
-                                </button>
-								<?php ABPET_Layout::button_global_popup( 'tax_location', ABPET_Function::location_label(), '_btn_xs' );
-									if ( ABPET_Function::on_off( 'category' ) ) {
-										ABPET_Layout::button_global_popup( 'tax_category', ABPET_Function::category_label(), '_btn_xs' );
-									} ?>
-                            </div>
-						<?php } ?>
+
                     </div>
                     <div class="dashboard_content">
 						<?php do_action('abpet_notice');

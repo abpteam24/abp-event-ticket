@@ -85,11 +85,11 @@
 					],
 				] );
 				wp_enqueue_style( 'abpet_admin', ABPET_URL . 'assets/css/abpet_admin.css', array(), time() );
-			$google_map_key = ABPET_Function::get_options( 'abpet_configuration', 'google_map_key', '' );
-			if ( ABPET_Function::on_off( 'google_map' ) && ! empty( $google_map_key ) ) {
-				// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- External Google Maps API script; version is managed by Google.
-			wp_enqueue_script( 'abpet_gmaps', 'https://maps.googleapis.com/maps/api/js?key=' . rawurlencode( $google_map_key ) . '&libraries=places&callback=abpet_gmap_init', array(), null, true );
-			}
+				$google_map_key = ABPET_Function::get_options( 'abpet_configuration', 'google_map_key', '' );
+				if ( ABPET_Function::on_off( 'google_map' ) && ! empty( $google_map_key ) ) {
+					// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- External Google Maps API script; version is managed by Google.
+					wp_enqueue_script( 'abpet_gmaps', 'https://maps.googleapis.com/maps/api/js?key=' . rawurlencode( $google_map_key ) . '&libraries=places&callback=abpet_gmap_init', array(), null, true );
+				}
 				wp_enqueue_script( 'abpet_sp', ABPET_URL . 'assets/js/abpet_sp.js', array( 'jquery' ), time(), true );
 				wp_localize_script( 'abpet_sp', 'abpet_sp_config', [
 					'seat_type'  => wp_json_encode( ABPET_Seat_Plan::get_ticket_type_js() ),
@@ -116,10 +116,10 @@
 					wp_enqueue_style( 'select2' );
 					wp_enqueue_script( 'select2' );
 				}
-			wp_enqueue_style( 'abpet_slick', ABPET_URL . 'assets/css/slick.min.css', array(), ABPET_VERSION );
-			wp_enqueue_script( 'abpet_frontend', ABPET_URL . 'assets/js/abpet_frontend.js', array( 'jquery' ), time(), true );
-			wp_enqueue_script( 'abpet_slick', ABPET_URL . 'assets/js/slick.min.js', array( 'jquery' ), ABPET_VERSION, true );
-			$this->global_enqueue();
+				wp_enqueue_style( 'abpet_slick', ABPET_URL . 'assets/css/slick.min.css', array(), ABPET_VERSION );
+				wp_enqueue_script( 'abpet_frontend', ABPET_URL . 'assets/js/abpet_frontend.js', array( 'jquery' ), time(), true );
+				wp_enqueue_script( 'abpet_slick', ABPET_URL . 'assets/js/slick.min.js', array( 'jquery' ), ABPET_VERSION, true );
+				$this->global_enqueue();
 				do_action( 'abpet_frontend_enqueue' );
 			}
 			public function global_enqueue(): void {
@@ -158,64 +158,93 @@
 				$sold            = ! empty( $colors['sold'] ) ? $colors['sold'] : "#F8D7DA";
 				$booked          = ! empty( $colors['booked'] ) ? $colors['booked'] : "#6C757D";
 				$selected        = ! empty( $colors['selected'] ) ? $colors['selected'] : "#007BFF";
-				$abpet_css_var   = ABPET_Function::get_option( 'abpet_css_var' );
-				$default_color   = ( $abpet_css_var['color_default'] ?? null ) ?: '#303030';
-				$color_theme     = ( $abpet_css_var['color_theme'] ?? null ) ?: '#95951c';
-				$alternate_color = ( $abpet_css_var['color_theme_alternate'] ?? null ) ?: '#fff';
-				$color_warning   = ( $abpet_css_var['color_warning'] ?? null ) ?: '#E67C30';
-				$bg_section      = ( $abpet_css_var['bg_section'] ?? null ) ?: '#FAFCFE';
-				$bg_button       = ( $abpet_css_var['bg_button'] ?? null ) ?: '#222';
-				$color_button    = ( $abpet_css_var['color_button'] ?? null ) ?: $alternate_color;
-				$color_theme_ee  = $color_theme . 'ee';
-				$color_theme_cc  = $color_theme . 'cc';
-				$color_theme_aa  = $color_theme . 'aa';
+				$css_var         = ABPET_Function::get_option( 'abpet_css_var' );
+				$default_color   = $css_var['color_default'] ?? '#303030';
+				$color_theme     = $css_var['color_theme'] ?? '#0e7490';
+				$alternate_color = $css_var['color_theme_alternate'] ?? '#fff';
 				$color_theme_88  = $color_theme . '88';
-				$color_theme_77  = $color_theme . '77';
-				$default_br      = ! empty( $abpet_css_var['br_default'] ) ? $abpet_css_var['br_default'] . 'px' : '5px';
-				$br_xl           = ! empty( $abpet_css_var['br_default'] ) ? $abpet_css_var['br_default'] * 2 . 'px' : '10px';
-				$fs_h1           = ! empty( $abpet_css_var['fs_h1'] ) ? $abpet_css_var['fs_h1'] . 'px' : '30px';
-				$fs_h2           = ! empty( $abpet_css_var['fs_h2'] ) ? $abpet_css_var['fs_h2'] . 'px' : '26px';
-				$fs_h3           = ! empty( $abpet_css_var['fs_h3'] ) ? $abpet_css_var['fs_h3'] . 'px' : '24px';
-				$fs_h4           = ! empty( $abpet_css_var['fs_h4'] ) ? $abpet_css_var['fs_h4'] . 'px' : '20px';
-				$fs_h5           = ! empty( $abpet_css_var['fs_h5'] ) ? $abpet_css_var['fs_h5'] . 'px' : '17px';
-				$fs_h6           = ! empty( $abpet_css_var['fs_h6'] ) ? $abpet_css_var['fs_h6'] . 'px' : '15px';
-				$fs_label        = ! empty( $abpet_css_var['fs_label'] ) ? $abpet_css_var['fs_label'] . 'px' : '14px';
-				$default_fs      = ! empty( $abpet_css_var['fs_default'] ) ? $abpet_css_var['fs_default'] . 'px' : '12px';
-				$button_fs       = ! empty( $abpet_css_var['fs_button'] ) ? $abpet_css_var['fs_button'] . 'px' : '14px';
+				$default_br      = $css_var['br_default'] ?? 4;
+				$br_xl           = $default_br * 2;
+				$fs_h1           = $css_var['fs_h1'] ?? 30;
+				$fs_h2           = $css_var['fs_h2'] ?? 27;
+				$fs_h3           = $css_var['fs_h3'] ?? 25;
+				$fs_h4           = $css_var['fs_h4'] ?? 22;
+				$fs_h5           = $css_var['fs_h5'] ?? 17;
+				$fs_h6           = $css_var['fs_h6'] ?? 15;
+				$fs_label        = $css_var['fs_label'] ?? 14;
+				$default_fs      = $css_var['fs_default'] ?? 12;
+				$gap_xs          = $css_var['gap'] ?? 10;
+				$fs_small        = $css_var['fs_small'] ?? 11;
+				$gap             = $gap_xs * 2;
+				$gap_xxs         = $gap_xs / 2;
+				$button_fs       = $css_var['fs_button'] ?? 15;
 				$off             = esc_html__( 'OFF', 'abp-event-ticket' );
 				$on              = esc_html__( 'ON', 'abp-event-ticket' );
 				$abpet_var       =
 					":root {
-						--et_br: {$default_br};						
-						--et_br_xl: {$br_xl};						
+						--et_br: {$default_br}px;						
+						--et_br_xl: {$br_xl}px;						
 						--et_text_off:'{$off}';
 						--et_text_on: '{$on}';
-						--et_fs: {$default_fs};				
-						--et_fs_label: {$fs_label};
-						--et_fs_h6: {$fs_h6};
-						--et_fs_h5: {$fs_h5};
-						--et_fs_h4: {$fs_h4};
-						--et_fs_h3: {$fs_h3};
-						--et_fs_h2: {$fs_h2};
-						--et_fs_h1: {$fs_h1};						
-						--et_button_bg: {$bg_button};
-						--et_button_color: {$color_button};
-						--et_button_fs: {$button_fs};						
+						--et_fs: {$default_fs}px;				
+						--et_fs_label: {$fs_label}px;
+						--et_fs_h6: {$fs_h6}px;
+						--et_fs_h5: {$fs_h5}px;
+						--et_fs_h4: {$fs_h4}px;
+						--et_fs_h3: {$fs_h3}px;
+						--et_fs_h2: {$fs_h2}px;
+						--et_fs_h1: {$fs_h1}px;						
+						--et_button_fs: {$button_fs}px;		
+						--et_fs_small: {$fs_small}px;		
+						--et_gap: {$gap}px;
+						--et_gap_neg: -{$gap}px;
+						--et_gap_xs: {$gap_xs}px;
+						--et_gap_xxs: {$gap_xxs}px;
+						--et_gap_xxs_neg: -{$gap_xxs}px;
+						--et_gap_xs_neg: -{$gap_xs}px;				
 						--et_color_default: {$default_color};						
-						--et_color_section: {$bg_section};
 						--et_color_theme: {$color_theme};
-						--et_color_theme_ee: {$color_theme_ee};
-						--et_color_theme_cc: {$color_theme_cc};
-						--et_color_theme_aa: {$color_theme_aa};
 						--et_color_theme_88: {$color_theme_88};
-						--et_color_theme_77: {$color_theme_77};
-						--et_color_theme_alter: {$alternate_color};
-						--et_color_warning:{$color_warning};						
+						--et_color_theme_alter: {$alternate_color};				
 						--et_color_available:{$available};						
 						--et_color_sold:{$sold};						
 						--et_color_booked:{$booked};						
 						--et_color_seclected:{$selected};						
-					}";
+					}
+					@media only screen and (max-width: 1100px) {
+							:root {
+								--et_fs_small: 10px;
+								--et_fs: 12px;
+								--et_fs_label: 14px;
+								--et_button_fs: 14px;
+								--et_fs_h6: 14px;
+								--et_fs_h5: 16px;
+								--et_fs_h4: 18px;
+								--et_fs_h3: 22px;
+								--et_fs_h2: 25px;
+								--et_fs_h1: 30px;
+								--et_gap: 16px;
+								--et_gap_neg: -16px;
+								--et_gap_xs: 8px;
+								--et_gap_xs_neg: -8px;
+							}
+						}
+						@media only screen and (max-width: 700px) {
+							:root {
+								--et_fs: 11px;
+								--et_fs_label: 12px;
+								--et_button_fs: 12px;
+								--et_fs_h6: 14px;
+								--et_fs_h5: 15px;
+								--et_fs_h4: 16px;
+								--et_fs_h3: 18px;
+								--et_fs_h2: 20px;
+								--et_fs_h1: 24px;
+								--et_gap: 10px;
+								--et_gap_xs: 5px;
+								--et_gap_xs_neg: -5px;
+							}
+						}";
 				wp_add_inline_style( 'abpet_lib', wp_kses_post( $abpet_var ) );
 				wp_enqueue_style( 'abpet', ABPET_URL . 'assets/css/abpet.css', array(), time() );
 				wp_enqueue_script( 'abpet_infos', ABPET_URL . 'assets/js/abpet.js', array( 'jquery' ), time(), true );
@@ -271,6 +300,12 @@
 					require_once ABPET_DIR . 'includes/abpet_woocommerce.php';
 					require_once ABPET_DIR . 'includes/abpet_my_account.php';
 					require_once ABPET_DIR . 'admin/abpet_hidden_post.php';
+					if ( ! is_admin() ) {
+						include_once ABPET_Function::template_path( 'layout/timeline.php' );
+						include_once ABPET_Function::template_path( 'layout/speaker.php' );
+						include_once ABPET_Function::template_path( 'layout/maps.php' );
+					}
+					include_once ABPET_Function::template_path( 'layout/total_price.php' );
 				}
 			}
 			public function register_cpt(): void {

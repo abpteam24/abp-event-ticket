@@ -165,6 +165,7 @@
 					'display_speaker'             => __( 'You Can Select one or more speakers for this Event. Speakers are created and managed from the Global Configuration section of the plugin. A speaker can be assigned to any number of Events.', 'abp-event-ticket' ),
 					'no_speaker'                  => __( 'No Speaker Found ! Click Add New to create one.', 'abp-event-ticket' ),
 					'sale_close_msg'              => __( 'This Event sale close shortly. please try another Event.', 'abp-event-ticket' ),
+					'date_expire'              => __( 'This Event already Expired. please try another Event.', 'abp-event-ticket' ),
 					'not_date'                    => __( 'No Dates Found !', 'abp-event-ticket' ),
 					'not_match'                   => __( 'No Results Found !', 'abp-event-ticket' ),
 					'not_found'                   => __( 'Nothing Found !', 'abp-event-ticket' ),
@@ -255,6 +256,8 @@
 					'csv_1' => '<svg  viewBox="0 0 32 32" fill="none">  <path d="M7 2h13l7 7v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/>  <path d="M20 2v7h7" fill="#4ade80"/>  <rect x="8" y="12" width="10" height="1.5" rx="0.75" fill="#ffffff" opacity="0.6"/>  <rect x="8" y="16" width="14" height="1.5" rx="0.75" fill="#ffffff" opacity="0.6"/>  <rect x="4" y="21" width="20" height="8" rx="1.5" fill="#166534"/>  <text x="14" y="27" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff" font-family="Arial, sans-serif">CSV</text></svg>',
 					'csv_2' => '<svg  viewBox="0 0 24 24" fill="none" >  <circle cx="12" cy="12" r="11" fill="currentColor"/>  <path d="M8 7h6l3 3v7a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="currentColor"/>  <text x="12" y="15.5" text-anchor="middle" font-size="5" font-weight="700" fill="#38a169" font-family="Arial, sans-serif">CSV</text></svg>',
 					'csv_3' => '<svg  viewBox="0 0 24 24" fill="none">  <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/>  <path d="M15 2v5h5" fill="#ffffff" opacity="0.4"/>  <rect x="4" y="14" width="16" height="6" rx="1" fill="#2f855a"/>  <text x="12" y="18.5" text-anchor="middle" font-size="6" font-weight="700" fill="#ffffff" font-family="Arial, sans-serif">CSV</text></svg>',
+					'prev' => '<svg  viewBox="0 0 14 14">    <path fill="#8fbffa" fill-rule="evenodd" d="m4.238 6.056l7.819-5.4c.396-.25.878-.183 1.226.08c.269.201.458.519.467.897v10.704c0 .884-.979 1.457-1.693 1.005l-7.82-5.367c-.65-.439-.65-1.48 0-1.919ZM0 1.742a1 1 0 1 1 2 0v10.516a1 1 0 1 1-2 0z" clip-rule="evenodd"/></svg>',
+					'next' => '<svg viewBox="0 0 14 14">    <path fill="#8fbffa" fill-rule="evenodd" d="M9.512 6.056L1.693.656C1.297.407.815.474.467.737A1.14 1.14 0 0 0 0 1.632v10.705c0 .884.979 1.456 1.693 1.004l7.82-5.367c.65-.439.65-1.48 0-1.919m4.238-4.314a1 1 0 1 0-2 0v10.516a1 1 0 0 0 2 0z" clip-rule="evenodd"/></svg>',
 					'' => '',
 				];
 				$allowed_svg_tags = [

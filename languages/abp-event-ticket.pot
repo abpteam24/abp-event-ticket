@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ABP Event Ticket\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 14:26+0000\n"
+"POT-Creation-Date: 2026-12-06 14:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Domain: abp-event-ticket"
 
 #. %s = Days
-#: includes/abpet_function.php:895 includes/abpet_function.php:1009
+#: includes/abpet_function.php:906 includes/abpet_function.php:1020
 #, php-format
 msgid " %s Day"
 msgid_plural " %s Days"
@@ -25,7 +25,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Hours
-#: includes/abpet_function.php:900 includes/abpet_function.php:1014
+#: includes/abpet_function.php:911 includes/abpet_function.php:1025
 #, php-format
 msgid " %s Hour"
 msgid_plural " %s Hours"
@@ -33,7 +33,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Minutes
-#: includes/abpet_function.php:905 includes/abpet_function.php:1019
+#: includes/abpet_function.php:916 includes/abpet_function.php:1030
 #, php-format
 msgid " %s Minute"
 msgid_plural " %s Minutes"
@@ -41,7 +41,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Months
-#: includes/abpet_function.php:1004
+#: includes/abpet_function.php:1015
 #, php-format
 msgid " %s Month"
 msgid_plural " %s Months"
@@ -49,7 +49,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s = Seconds
-#: includes/abpet_function.php:1024
+#: includes/abpet_function.php:1035
 #, php-format
 msgid " %s Second"
 msgid_plural " %s Seconds"
@@ -57,7 +57,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. %s =Years
-#: includes/abpet_function.php:999
+#: includes/abpet_function.php:1010
 #, php-format
 msgid " %s Year"
 msgid_plural " %s Years"
@@ -81,18 +81,10 @@ msgid "%s List Page"
 msgstr ""
 
 #. %s: Trnasport Label
-#: includes/abpet_static.php:671
+#: includes/abpet_static.php:674
 #, php-format
 msgid "%s Page Created successfully....."
 msgstr ""
-
-#. %s: number of event speakers.
-#: et_templates/speaker/light.php:15
-#, php-format
-msgid "%s speaker"
-msgid_plural "%s speakers"
-msgstr[0] ""
-msgstr[1] ""
 
 #: et_templates/layout/display_cart_item.php:109
 msgid "( Return )"
@@ -104,12 +96,12 @@ msgstr ""
 
 #: admin/abpet_orders.php:194 includes/abpet_layout.php:166
 #: includes/abpet_layout.php:166 includes/abpet_layout.php:176
-#: includes/abpet_layout.php:176 includes/abpet_layout.php:848
-#: includes/abpet_layout.php:848
+#: includes/abpet_layout.php:176 includes/abpet_layout.php:850
+#: includes/abpet_layout.php:850
 msgid ".... More"
 msgstr ""
 
-#: admin/abpet_orders.php:194 includes/abpet_layout.php:848
+#: admin/abpet_orders.php:194 includes/abpet_layout.php:850
 msgid "....Less "
 msgstr ""
 
@@ -121,7 +113,7 @@ msgstr ""
 msgid "/Ticket"
 msgstr ""
 
-#: includes/abpet_function.php:887
+#: includes/abpet_function.php:898
 msgid "0 Min"
 msgstr ""
 
@@ -153,12 +145,12 @@ msgstr ""
 #: admin/abpet_form.php:110 admin/abpet_location.php:234
 #: admin/abpet_orders.php:109 admin/abpet_organizer.php:177
 #: admin/abpet_seat_plan.php:647 admin/abpet_seat_plan.php:828
-#: admin/abpet_speaker.php:301 admin/abpet_ticket.php:134
-#: admin/abpet_ticket.php:206 et_templates/layout/registration.php:45
+#: admin/abpet_speaker.php:304 admin/abpet_ticket.php:134
+#: admin/abpet_ticket.php:206 et_templates/layout/registration.php:47
 msgid "Action"
 msgstr ""
 
-#: admin/abpet_post.php:77 admin/abpet_seat_plan.php:95
+#: admin/abpet_post.php:87 admin/abpet_seat_plan.php:95
 msgid "Actions"
 msgstr ""
 
@@ -230,7 +222,7 @@ msgstr ""
 msgid "Add New Decor Item"
 msgstr ""
 
-#: admin/abpet_post.php:40
+#: admin/abpet_post.php:41
 msgid "Add New Event"
 msgstr ""
 
@@ -282,8 +274,8 @@ msgstr ""
 msgid "Add Operation Time "
 msgstr ""
 
-#: includes/abpet_dependencies.php:290 includes/abpet_dependencies.php:291
-#: includes/abpet_dependencies.php:292
+#: includes/abpet_dependencies.php:325 includes/abpet_dependencies.php:326
+#: includes/abpet_dependencies.php:327
 msgid "Add Post"
 msgstr ""
 
@@ -318,7 +310,7 @@ msgstr ""
 msgid "Add your first event and set its tickets or seats."
 msgstr ""
 
-#: et_templates/layout/total_price.php:41
+#: et_templates/layout/total_price.php:29
 msgid "Added to Cart Successfully"
 msgstr ""
 
@@ -326,7 +318,7 @@ msgstr ""
 msgid "Additional "
 msgstr ""
 
-#: et_templates/layout/total_price.php:26
+#: et_templates/layout/total_price.php:42
 msgid "Additional : "
 msgstr ""
 
@@ -372,7 +364,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: includes/abpet_layout.php:1155
+#: includes/abpet_layout.php:1157
 msgid "Address :"
 msgstr ""
 
@@ -410,7 +402,7 @@ msgid ""
 "events."
 msgstr ""
 
-#: includes/abpet_layout.php:901
+#: includes/abpet_layout.php:903
 msgid "Already Checked By"
 msgstr ""
 
@@ -420,6 +412,10 @@ msgstr ""
 
 #: includes/abpet_dependencies.php:71
 msgid "An error occurred. Please try again."
+msgstr ""
+
+#: et_templates/layout/faq.php:23
+msgid "Any Questions ?"
 msgstr ""
 
 #: admin/abpet_seat_plan.php:213 admin/abpet_seat_plan.php:223
@@ -484,11 +480,11 @@ msgstr ""
 msgid "Attendee Information : "
 msgstr ""
 
-#: et_templates/details_theme/default.php:101
+#: et_templates/details_theme/default.php:100
 msgid "Attendees"
 msgstr ""
 
-#: includes/abpet_layout.php:573
+#: includes/abpet_layout.php:584
 msgid "Attendees   "
 msgstr ""
 
@@ -502,7 +498,7 @@ msgstr ""
 msgid "Available"
 msgstr ""
 
-#: includes/abpet_layout.php:1029
+#: includes/abpet_layout.php:1031
 msgid "Available !"
 msgstr ""
 
@@ -519,7 +515,7 @@ msgstr ""
 msgid "Available Color"
 msgstr ""
 
-#: includes/abpet_hooks.php:207
+#: includes/abpet_hooks.php:122
 msgid "Available Schedule"
 msgstr ""
 
@@ -543,23 +539,23 @@ msgstr ""
 msgid "Billing & Attendee  Info"
 msgstr ""
 
-#: includes/abpet_layout.php:1336 includes/abpet_layout.php:1337
+#: includes/abpet_layout.php:1339 includes/abpet_layout.php:1340
 msgid "Billing Address"
 msgstr ""
 
-#: includes/abpet_layout.php:1346 includes/abpet_layout.php:1347
+#: includes/abpet_layout.php:1349 includes/abpet_layout.php:1350
 msgid "Billing Amount"
 msgstr ""
 
-#: includes/abpet_layout.php:1316 includes/abpet_layout.php:1317
+#: includes/abpet_layout.php:1319 includes/abpet_layout.php:1320
 msgid "Billing Email"
 msgstr ""
 
-#: includes/abpet_layout.php:1306 includes/abpet_layout.php:1307
+#: includes/abpet_layout.php:1309 includes/abpet_layout.php:1310
 msgid "Billing Name"
 msgstr ""
 
-#: includes/abpet_layout.php:1326 includes/abpet_layout.php:1327
+#: includes/abpet_layout.php:1329 includes/abpet_layout.php:1330
 msgid "Billing phone"
 msgstr ""
 
@@ -571,13 +567,13 @@ msgstr ""
 msgid "Biography"
 msgstr ""
 
-#: et_templates/list/default.php:62 et_templates/list/default.php:66
+#: et_templates/list/default.php:64 et_templates/list/default.php:68
 #: et_templates/list/minimal.php:48 et_templates/list/minimal.php:52
-#: et_templates/list/missionary.php:53 et_templates/list/missionary.php:55
+#: et_templates/list/missionary.php:55 et_templates/list/missionary.php:57
 msgid "Book Now"
 msgstr ""
 
-#: et_templates/details_theme/light.php:62
+#: et_templates/details_theme/light.php:51
 msgid "Book Your Ticket"
 msgstr ""
 
@@ -597,11 +593,15 @@ msgstr ""
 msgid "Booked Today"
 msgstr ""
 
-#: includes/abpet_static.php:648
+#: includes/abpet_static.php:651
 msgid "Booking"
 msgstr ""
 
-#: includes/abpet_layout.php:598
+#: et_templates/details_theme/default.php:113
+msgid "Booking ?"
+msgstr ""
+
+#: includes/abpet_layout.php:601
 msgid "Booking Closed"
 msgstr ""
 
@@ -621,12 +621,16 @@ msgstr ""
 msgid "Booking Information "
 msgstr ""
 
-#: includes/abpet_layout.php:593
+#: includes/abpet_layout.php:599
 msgid "Booking Open"
 msgstr ""
 
 #: admin/abpet_dashboard.php:569
 msgid "Booking Page"
+msgstr ""
+
+#: et_templates/layout/total_price.php:22
+msgid "Booking Summary"
 msgstr ""
 
 #: admin/abpet_dashboard.php:328 includes/abpet_my_account.php:27
@@ -664,16 +668,8 @@ msgstr ""
 msgid "Build the reusable lists every event shares."
 msgstr ""
 
-#: admin/abpet_configuration.php:762
-msgid "Button Background Color"
-msgstr ""
-
 #: admin/abpet_configuration.php:747
 msgid "Button Font Size"
-msgstr ""
-
-#: admin/abpet_configuration.php:755
-msgid "Button Text Color"
 msgstr ""
 
 #: includes/abpet_static.php:48
@@ -708,7 +704,7 @@ msgstr ""
 msgid "Category Label"
 msgstr ""
 
-#: includes/abpet_dependencies.php:307
+#: includes/abpet_dependencies.php:342
 msgid "Category list navigation"
 msgstr ""
 
@@ -744,6 +740,10 @@ msgstr ""
 msgid "Check In "
 msgstr ""
 
+#: et_templates/layout/related_item.php:24
+msgid "Check More Event"
+msgstr ""
+
 #: admin/abpet_documentation.php:46
 msgid "Check Status"
 msgstr ""
@@ -752,7 +752,7 @@ msgstr ""
 msgid "Checkbox"
 msgstr ""
 
-#: includes/abpet_layout.php:902
+#: includes/abpet_layout.php:904
 msgid "Checked"
 msgstr ""
 
@@ -771,10 +771,10 @@ msgid ""
 msgstr ""
 
 #: admin/abpet_form.php:200 includes/abpet_layout.php:270
-#: includes/abpet_layout.php:728 includes/abpet_layout.php:1209
-#: includes/abpet_layout.php:1223 includes/abpet_layout.php:1228
-#: includes/abpet_layout.php:1242 includes/abpet_layout.php:1256
-#: includes/abpet_layout.php:1261
+#: includes/abpet_layout.php:730 includes/abpet_layout.php:1212
+#: includes/abpet_layout.php:1226 includes/abpet_layout.php:1231
+#: includes/abpet_layout.php:1245 includes/abpet_layout.php:1259
+#: includes/abpet_layout.php:1264
 msgid "Clear Date"
 msgstr ""
 
@@ -790,7 +790,7 @@ msgstr ""
 msgid "Click a session to see its booking details."
 msgstr ""
 
-#: includes/abpet_layout.php:905
+#: includes/abpet_layout.php:907
 msgid "Click to Check In"
 msgstr ""
 
@@ -814,8 +814,8 @@ msgstr ""
 msgid "Color Combination Saved Successfully..........!!"
 msgstr ""
 
-#: admin/abpet_speaker.php:138 admin/abpet_speaker.php:300
-#: includes/abpet_function.php:338
+#: admin/abpet_speaker.php:140 admin/abpet_speaker.php:303
+#: includes/abpet_function.php:349
 msgid "Company"
 msgstr ""
 
@@ -823,12 +823,12 @@ msgstr ""
 msgid "Company Name"
 msgstr ""
 
-#: admin/abpet_speaker.php:139
+#: admin/abpet_speaker.php:141
 msgid "Company/Organization"
 msgstr ""
 
 #: admin/abpet_feature.php:19 admin/abpet_post_configuration.php:14
-#: admin/abpet_speaker.php:20 includes/abpet_dependencies.php:509
+#: admin/abpet_speaker.php:20 includes/abpet_dependencies.php:544
 msgid "Configuration"
 msgstr ""
 
@@ -854,7 +854,7 @@ msgid ""
 "labels, and identifier descriptions."
 msgstr ""
 
-#: includes/abpet_static.php:176
+#: includes/abpet_static.php:177
 msgid ""
 "Configure the ticket or seat type with a name, color, prefix, and optional "
 "image, icon, or emoji. These settings will be applied automatically to all "
@@ -874,7 +874,7 @@ msgstr ""
 msgid "Content Breakdown"
 msgstr ""
 
-#: et_templates/layout/total_price.php:42
+#: et_templates/layout/total_price.php:30
 msgid "Continue"
 msgstr ""
 
@@ -906,7 +906,7 @@ msgstr ""
 msgid "Copy Code"
 msgstr ""
 
-#: admin/abpet_post.php:115 admin/abpet_seat_plan.php:119
+#: admin/abpet_post.php:125 admin/abpet_seat_plan.php:119
 msgid "Copy/Clone : "
 msgstr ""
 
@@ -932,10 +932,6 @@ msgstr ""
 
 #: admin/abpet_documentation.php:71
 msgid "Create the ticket categories and seat layouts."
-msgstr ""
-
-#: admin/abpet_configuration.php:215
-msgid "CSS Property"
 msgstr ""
 
 #: admin/abpet_seat_plan.php:165
@@ -976,7 +972,7 @@ msgid ""
 "side navigation."
 msgstr ""
 
-#: admin/abpet_admin.php:47 admin/abpet_documentation.php:172
+#: admin/abpet_admin.php:40 admin/abpet_documentation.php:172
 msgid "Dashboard"
 msgstr ""
 
@@ -989,11 +985,11 @@ msgid "data loaded....!"
 msgstr ""
 
 #: admin/abpet_form.php:181 admin/abpet_post_configuration.php:38
-#: et_templates/details_theme/default.php:57
+#: et_templates/details_theme/default.php:73
 msgid "Date"
 msgstr ""
 
-#: includes/abpet_dependencies.php:227
+#: includes/abpet_dependencies.php:256
 msgid "Date  Loading............."
 msgstr ""
 
@@ -1009,7 +1005,7 @@ msgstr ""
 msgid "Date Loaded successfully."
 msgstr ""
 
-#: includes/abpet_static.php:363
+#: includes/abpet_static.php:366
 msgid "Date of Birth"
 msgstr ""
 
@@ -1069,12 +1065,14 @@ msgstr ""
 msgid "Decoration Item Saved Successfully..........!!"
 msgstr ""
 
-#: admin/abpet_configuration.php:675
-msgid "Default Border Radius"
+#: admin/abpet_configuration.php:764
+msgid ""
+"Default = Base value. Used for standard spacing across margin, padding, and "
+"gap. Large = 2× Default; Small = ½ Default."
 msgstr ""
 
-#: admin/abpet_configuration.php:668
-msgid "Default Color"
+#: admin/abpet_configuration.php:675
+msgid "Default Border Radius"
 msgstr ""
 
 #: admin/abpet_configuration.php:683
@@ -1083,6 +1081,10 @@ msgstr ""
 
 #: admin/abpet_post_configuration.php:104
 msgid "Default Template"
+msgstr ""
+
+#: admin/abpet_configuration.php:668
+msgid "Default Text Color"
 msgstr ""
 
 #: admin/abpet_form.php:108 admin/abpet_form.php:193
@@ -1135,19 +1137,13 @@ msgid ""
 "must flush your permalinks by visiting %s and clicking Save Changes."
 msgstr ""
 
-#: admin/abpet_configuration.php:770
-msgid ""
-"Define the system default color block layout rule reserved for error outputs,"
-" alerts, or pending notices."
-msgstr ""
-
 #: includes/abpet_layout.php:125
 msgid "Delete This Item"
 msgstr ""
 
 #: admin/abpet_brand.php:151 admin/abpet_category.php:152
 #: admin/abpet_location.php:200 admin/abpet_orders.php:263
-#: admin/abpet_organizer.php:151 admin/abpet_speaker.php:272
+#: admin/abpet_organizer.php:151 admin/abpet_speaker.php:275
 msgid "Deleted Successfully !"
 msgstr ""
 
@@ -1172,15 +1168,9 @@ msgstr ""
 msgid "Description(Optional)"
 msgstr ""
 
-#: admin/abpet_speaker.php:130 admin/abpet_speaker.php:299
-#: includes/abpet_function.php:337
+#: admin/abpet_speaker.php:132 admin/abpet_speaker.php:302
+#: includes/abpet_function.php:348
 msgid "Designation"
-msgstr ""
-
-#: admin/abpet_configuration.php:777
-msgid ""
-"Determine the fallback structural base background color applied to global "
-"layout wrapper segment panels."
 msgstr ""
 
 #: admin/abpet_seat_plan.php:93
@@ -1211,7 +1201,7 @@ msgstr ""
 msgid "displays event images in a gallery or slider."
 msgstr ""
 
-#: admin/abpet_admin.php:68 admin/abpet_documentation.php:173
+#: admin/abpet_admin.php:61 admin/abpet_documentation.php:173
 msgid "Documentation"
 msgstr ""
 
@@ -1239,11 +1229,11 @@ msgstr ""
 msgid "Dummy "
 msgstr ""
 
-#: includes/abpet_static.php:749
+#: includes/abpet_static.php:752
 msgid "Dummy data imported successfully!"
 msgstr ""
 
-#: includes/abpet_static.php:782
+#: includes/abpet_static.php:785
 msgid "Dummy data removed successfully."
 msgstr ""
 
@@ -1252,11 +1242,11 @@ msgid "Dummy Import"
 msgstr ""
 
 #: admin/abpet_configuration.php:562 admin/abpet_form.php:175
-#: includes/abpet_static.php:360
+#: includes/abpet_static.php:363
 msgid "E-Mail"
 msgstr ""
 
-#: includes/abpet_layout.php:1149
+#: includes/abpet_layout.php:1151
 msgid "E-Mail :"
 msgstr ""
 
@@ -1268,7 +1258,7 @@ msgstr ""
 msgid "e.g., 450 Greene St, New York, NY 10003, USA"
 msgstr ""
 
-#: admin/abpet_speaker.php:131
+#: admin/abpet_speaker.php:133
 msgid "e.g., CEO, CTO, Professor"
 msgstr ""
 
@@ -1284,13 +1274,13 @@ msgstr ""
 
 #: admin/abpet_brand.php:192 admin/abpet_category.php:194
 #: admin/abpet_feature.php:185 admin/abpet_location.php:249
-#: admin/abpet_organizer.php:194 admin/abpet_post.php:120
+#: admin/abpet_organizer.php:194 admin/abpet_post.php:130
 #: admin/abpet_seat_plan.php:120 admin/abpet_seat_plan.php:612
-#: admin/abpet_seat_plan.php:800 admin/abpet_speaker.php:326
+#: admin/abpet_seat_plan.php:800 admin/abpet_speaker.php:329
 msgid "Edit : "
 msgstr ""
 
-#: includes/abpet_dependencies.php:293
+#: includes/abpet_dependencies.php:328
 msgid "Edit Post"
 msgstr ""
 
@@ -1412,12 +1402,12 @@ msgid ""
 "Establish the primary body text typography canvas hexadecimal hex color code."
 msgstr ""
 
-#: admin/abpet_dashboard.php:299 et_templates/map/default.php:14
+#: admin/abpet_dashboard.php:299
 msgid "Event"
 msgstr ""
 
-#: includes/abpet_layout.php:769 includes/abpet_layout.php:1206
-#: includes/abpet_my_account.php:115 includes/abpet_woocommerce.php:237
+#: includes/abpet_layout.php:771 includes/abpet_layout.php:1209
+#: includes/abpet_my_account.php:113 includes/abpet_woocommerce.php:237
 #: includes/abpet_woocommerce.php:318
 msgid "Event Date"
 msgstr ""
@@ -1430,7 +1420,7 @@ msgstr ""
 msgid "Event Date and Time List"
 msgstr ""
 
-#: includes/abpet_layout.php:1218
+#: includes/abpet_layout.php:1221
 msgid "Event Date Between"
 msgstr ""
 
@@ -1463,15 +1453,14 @@ msgstr ""
 msgid "Event Ticket Icon"
 msgstr ""
 
-#: includes/abpet_static.php:180
+#: includes/abpet_static.php:181
 msgid ""
 "Event Ticket Plugin is entirely dependent on the WooCommerce plugin. Please "
 "install and activate the WooCommerce plugin otherwise the plugin will not "
 "work. Installing this tool may take some time"
 msgstr ""
 
-#: admin/abpet_configuration.php:516 et_templates/timeline/default.php:12
-#: et_templates/timeline/light.php:12 et_templates/timeline/modern.php:15
+#: admin/abpet_configuration.php:516 et_templates/layout/timeline.php:12
 msgid "Event Timeline"
 msgstr ""
 
@@ -1479,7 +1468,7 @@ msgstr ""
 msgid "Event Type"
 msgstr ""
 
-#: admin/abpet_post.php:146
+#: admin/abpet_post.php:156
 msgid "Event was saved as draft because its configuration is incomplete:"
 msgstr ""
 
@@ -1578,7 +1567,7 @@ msgstr ""
 msgid "EX: What is the check-in time?"
 msgstr ""
 
-#: includes/abpet_static.php:667
+#: includes/abpet_static.php:670
 msgid "Failed to create page."
 msgstr ""
 
@@ -1586,7 +1575,7 @@ msgstr ""
 msgid "Failed to resolve location context."
 msgstr ""
 
-#: admin/abpet_speaker.php:241
+#: admin/abpet_speaker.php:244
 msgid "Failed to resolve speaker context."
 msgstr ""
 
@@ -1635,15 +1624,15 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: includes/abpet_dependencies.php:308
+#: includes/abpet_dependencies.php:343
 msgid "Filter Post List"
 msgstr ""
 
-#: et_templates/map/modern.php:16
+#: et_templates/layout/maps.php:43
 msgid "Find Us"
 msgstr ""
 
-#: includes/abpet_static.php:358
+#: includes/abpet_static.php:361
 msgid "First Name"
 msgstr ""
 
@@ -1681,7 +1670,7 @@ msgstr ""
 
 #: admin/abpet_brand.php:84 admin/abpet_category.php:85
 #: admin/abpet_feature.php:102 admin/abpet_location.php:109
-#: admin/abpet_organizer.php:86 admin/abpet_speaker.php:180
+#: admin/abpet_organizer.php:86 admin/abpet_speaker.php:183
 msgid "Form Loaded Successfully .....! "
 msgstr ""
 
@@ -1696,9 +1685,9 @@ msgstr ""
 #: admin/abpet_dashboard.php:261 admin/abpet_orders.php:171
 #: admin/abpet_orders.php:174 admin/abpet_orders.php:179
 #: admin/abpet_orders.php:204 admin/abpet_orders.php:206
-#: admin/abpet_orders.php:208 includes/abpet_dependencies.php:232
-#: includes/abpet_layout.php:1083 includes/abpet_layout.php:1104
-#: includes/abpet_my_account.php:140 includes/abpet_woocommerce.php:243
+#: admin/abpet_orders.php:208 includes/abpet_dependencies.php:261
+#: includes/abpet_layout.php:1085 includes/abpet_layout.php:1106
+#: includes/abpet_my_account.php:132 includes/abpet_woocommerce.php:243
 #: includes/abpet_woocommerce.php:244 includes/abpet_woocommerce.php:258
 #: includes/abpet_woocommerce.php:259 includes/abpet_woocommerce.php:324
 #: includes/abpet_woocommerce.php:325 includes/abpet_woocommerce.php:338
@@ -1711,8 +1700,8 @@ msgid "FREE"
 msgstr ""
 
 #: et_templates/layout/additional_services.php:68
-#: et_templates/layout/ticket_type.php:35 et_templates/list/default.php:58
-#: et_templates/list/minimal.php:44 et_templates/list/missionary.php:50
+#: et_templates/layout/ticket_type.php:35 et_templates/list/default.php:60
+#: et_templates/list/minimal.php:44 et_templates/list/missionary.php:52
 msgid "Free"
 msgstr ""
 
@@ -1753,7 +1742,7 @@ msgid ""
 msgstr ""
 
 #: admin/abpet_post_configuration.php:58 admin/abpet_post_configuration.php:289
-#: includes/abpet_static.php:655
+#: includes/abpet_static.php:658
 msgid "Gallery"
 msgstr ""
 
@@ -1769,7 +1758,7 @@ msgstr ""
 msgid "Gallery Page"
 msgstr ""
 
-#: includes/abpet_static.php:362
+#: includes/abpet_static.php:365
 msgid "Gender"
 msgstr ""
 
@@ -1781,10 +1770,6 @@ msgstr ""
 msgid "General Configuration"
 msgstr ""
 
-#: et_templates/map/modern.php:35
-msgid "Get Directions"
-msgstr ""
-
 #: admin/abpet_documentation.php:223
 msgid "Get Event Ticket PRO"
 msgstr ""
@@ -1793,8 +1778,12 @@ msgstr ""
 msgid "Get PRO"
 msgstr ""
 
-#: et_templates/details_theme/default.php:128
+#: et_templates/details_theme/default.php:114
 msgid "Get Tickets"
+msgstr ""
+
+#: includes/abpet_shortcodes.php:42
+msgid "Get Tickets ?"
 msgstr ""
 
 #: admin/abpet_additional.php:26
@@ -1809,7 +1798,7 @@ msgstr ""
 msgid "Global Attendee Form Imported Successfully ..... !! "
 msgstr ""
 
-#: admin/abpet_admin.php:65 admin/abpet_configuration.php:90
+#: admin/abpet_admin.php:58 admin/abpet_configuration.php:90
 #: admin/abpet_configuration.php:91 admin/abpet_documentation.php:171
 msgid "Global Configuration"
 msgstr ""
@@ -1891,7 +1880,7 @@ msgstr ""
 msgid "Here is what is happening with your %s business today."
 msgstr ""
 
-#: includes/abpet_static.php:182
+#: includes/abpet_static.php:183
 msgid ""
 "Here you can create and manage dynamic ticket types that can be used across "
 "all Events. Examples include Economy, Business Class, VIP, Sleeper, Cabin, "
@@ -1922,7 +1911,7 @@ msgstr ""
 msgid "https://abp-team.com"
 msgstr ""
 
-#: admin/abpet_speaker.php:147
+#: admin/abpet_speaker.php:149
 msgid "https://example.com"
 msgstr ""
 
@@ -1936,17 +1925,17 @@ msgstr ""
 
 #: admin/abpet_brand.php:174 admin/abpet_category.php:176
 #: admin/abpet_location.php:230 admin/abpet_organizer.php:174
-#: admin/abpet_seat_plan.php:88 admin/abpet_speaker.php:298
+#: admin/abpet_seat_plan.php:88 admin/abpet_speaker.php:301
 msgid "ID"
 msgstr ""
 
-#: admin/abpet_post.php:104
+#: admin/abpet_post.php:114
 msgid "ID : "
 msgstr ""
 
 #: admin/abpet_brand.php:141 admin/abpet_category.php:142
 #: admin/abpet_location.php:190 admin/abpet_organizer.php:141
-#: admin/abpet_speaker.php:261
+#: admin/abpet_speaker.php:264
 msgid "id Invalid...!"
 msgstr ""
 
@@ -2103,7 +2092,7 @@ msgstr ""
 msgid "If you wish to modify the Organizer label, you can do so here. "
 msgstr ""
 
-#: admin/abpet_post.php:73
+#: admin/abpet_post.php:83
 msgid "Image"
 msgstr ""
 
@@ -2173,7 +2162,7 @@ msgid ""
 "support correspondence."
 msgstr ""
 
-#: includes/abpet_dependencies.php:304
+#: includes/abpet_dependencies.php:339
 msgid "Insert  Post"
 msgstr ""
 
@@ -2193,11 +2182,11 @@ msgstr ""
 msgid "Install PRO & Activate"
 msgstr ""
 
-#: admin/abpet_post.php:182 admin/abpet_post.php:203
+#: admin/abpet_post.php:192 admin/abpet_post.php:213
 msgid "Invalid  ID ..... !! "
 msgstr ""
 
-#: admin/abpet_post.php:158
+#: admin/abpet_post.php:168
 msgid "Invalid ID ..... !! "
 msgstr ""
 
@@ -2212,8 +2201,8 @@ msgstr ""
 #: admin/abpet_location.php:113 admin/abpet_location.php:183
 #: admin/abpet_orders.php:223 admin/abpet_orders.php:239
 #: admin/abpet_organizer.php:32 admin/abpet_organizer.php:90
-#: admin/abpet_organizer.php:134 admin/abpet_post.php:154
-#: admin/abpet_post.php:170 admin/abpet_post.php:186 admin/abpet_post.php:207
+#: admin/abpet_organizer.php:134 admin/abpet_post.php:164
+#: admin/abpet_post.php:180 admin/abpet_post.php:196 admin/abpet_post.php:217
 #: admin/abpet_seat_plan.php:136 admin/abpet_seat_plan.php:257
 #: admin/abpet_seat_plan.php:352 admin/abpet_seat_plan.php:360
 #: admin/abpet_seat_plan.php:418 admin/abpet_seat_plan.php:511
@@ -2221,11 +2210,11 @@ msgstr ""
 #: admin/abpet_seat_plan.php:682 admin/abpet_seat_plan.php:726
 #: admin/abpet_seat_plan.php:813 admin/abpet_seat_plan.php:863
 #: admin/abpet_seat_plan.php:905 admin/abpet_speaker.php:56
-#: admin/abpet_speaker.php:184 admin/abpet_speaker.php:254
+#: admin/abpet_speaker.php:187 admin/abpet_speaker.php:257
 #: admin/abpet_tc.php:110 admin/abpet_tc.php:125 admin/abpet_ticket.php:86
-#: includes/abpet_static.php:56 includes/abpet_static.php:582
-#: includes/abpet_static.php:639 includes/abpet_static.php:682
-#: includes/abpet_static.php:754
+#: includes/abpet_static.php:56 includes/abpet_static.php:585
+#: includes/abpet_static.php:642 includes/abpet_static.php:685
+#: includes/abpet_static.php:757
 msgid "Invalid security token or Insufficient permissions."
 msgstr ""
 
@@ -2249,7 +2238,7 @@ msgstr ""
 msgid "Last 10 Orders"
 msgstr ""
 
-#: includes/abpet_static.php:359
+#: includes/abpet_static.php:362
 msgid "Last Name"
 msgstr ""
 
@@ -2285,7 +2274,7 @@ msgstr ""
 msgid "List Loading............."
 msgstr ""
 
-#: admin/abpet_admin.php:50
+#: admin/abpet_admin.php:43
 msgid "Lists"
 msgstr ""
 
@@ -2301,7 +2290,7 @@ msgstr ""
 msgid "Loading........"
 msgstr ""
 
-#: includes/abpet_dependencies.php:233
+#: includes/abpet_dependencies.php:262
 msgid "Loading..............!"
 msgstr ""
 
@@ -2349,6 +2338,10 @@ msgid ""
 "to hide or %2$s to display. (Default: %3$s)"
 msgstr ""
 
+#: admin/abpet_configuration.php:763
+msgid "Margin/Pagging/Gap"
+msgstr ""
+
 #: admin/abpet_additional.php:87
 msgid "Max qty"
 msgstr ""
@@ -2361,7 +2354,7 @@ msgstr ""
 msgid "Max qty/Order"
 msgstr ""
 
-#: et_templates/speaker/modern.php:14
+#: et_templates/layout/speaker.php:15
 msgid "Meet the"
 msgstr ""
 
@@ -2369,8 +2362,8 @@ msgstr ""
 msgid "Min & Max qty"
 msgstr ""
 
-#: et_templates/list/default.php:57 et_templates/list/minimal.php:43
-#: et_templates/list/missionary.php:49
+#: et_templates/list/default.php:59 et_templates/list/minimal.php:43
+#: et_templates/list/missionary.php:51
 msgid "Min Price :"
 msgstr ""
 
@@ -2403,7 +2396,7 @@ msgstr ""
 msgid "Move This Item"
 msgstr ""
 
-#: admin/abpet_post.php:122
+#: admin/abpet_post.php:132
 msgid "Move to Trash : "
 msgstr ""
 
@@ -2411,7 +2404,7 @@ msgstr ""
 msgid "move to Trashing.........!"
 msgstr ""
 
-#: admin/abpet_post.php:180
+#: admin/abpet_post.php:190
 msgid "Moved to trash successfully...... !! "
 msgstr ""
 
@@ -2439,13 +2432,13 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/abpet_layout.php:1146
+#: includes/abpet_layout.php:1148
 msgid "Name :"
 msgstr ""
 
 #: admin/abpet_brand.php:106 admin/abpet_category.php:107
 #: admin/abpet_location.php:131 admin/abpet_organizer.php:107
-#: admin/abpet_speaker.php:222
+#: admin/abpet_speaker.php:225
 msgid "Name cannot be blank!"
 msgstr ""
 
@@ -2480,11 +2473,11 @@ msgstr ""
 msgid "No Category Found !"
 msgstr ""
 
-#: includes/abpet_static.php:168
+#: includes/abpet_static.php:169
 msgid "No Dates Found !"
 msgstr ""
 
-#: includes/abpet_static.php:177
+#: includes/abpet_static.php:178
 msgid "No Decor Item Found ! Please add Decor item to use Multiple Decor item"
 msgstr ""
 
@@ -2512,7 +2505,7 @@ msgstr ""
 msgid "No Organizer Found !"
 msgstr ""
 
-#: includes/abpet_static.php:169
+#: includes/abpet_static.php:170
 msgid "No Results Found !"
 msgstr ""
 
@@ -2520,13 +2513,13 @@ msgstr ""
 msgid "No seat plan assigned."
 msgstr ""
 
-#: includes/abpet_static.php:175
+#: includes/abpet_static.php:176
 msgid ""
 "No Seat Plan configuration is available for this Event. Please contact the "
 "administrator."
 msgstr ""
 
-#: includes/abpet_static.php:171
+#: includes/abpet_static.php:172
 msgid "No Seat Plan Found. Click Add New to create one."
 msgstr ""
 
@@ -2542,17 +2535,17 @@ msgstr ""
 msgid "No ticket configuration found."
 msgstr ""
 
-#: includes/abpet_static.php:174
+#: includes/abpet_static.php:175
 msgid ""
 "No ticket configuration is available for this Event. Please contact the "
 "administrator."
 msgstr ""
 
-#: et_templates/layout/total_price.php:41
+#: et_templates/layout/total_price.php:29
 msgid "No Ticket Selected ! Please Select Ticket"
 msgstr ""
 
-#: includes/abpet_static.php:173
+#: includes/abpet_static.php:174
 msgid ""
 "No Ticket Type Found ! Please add Ticket Type to use Multiple Ticket Type"
 msgstr ""
@@ -2570,7 +2563,7 @@ msgstr ""
 msgid "Not Available !"
 msgstr ""
 
-#: includes/abpet_layout.php:906
+#: includes/abpet_layout.php:908
 msgid "Not Checked !"
 msgstr ""
 
@@ -2581,7 +2574,7 @@ msgid ""
 "option is enabled."
 msgstr ""
 
-#: includes/abpet_static.php:194
+#: includes/abpet_static.php:195
 msgid ""
 "Note : Here you can create and manage all Event types or categories. You can "
 "assign  categories to each Event while creating or editing a post. Every "
@@ -2591,7 +2584,7 @@ msgid ""
 "a post may affect its existing configuration."
 msgstr ""
 
-#: includes/abpet_static.php:183
+#: includes/abpet_static.php:184
 msgid ""
 "Note : Here you can create and manage decorative items for the seat plan "
 "layout. These items are used only for designing and organizing the seating "
@@ -2604,7 +2597,7 @@ msgid ""
 "can be reused across multiple seat plans."
 msgstr ""
 
-#: includes/abpet_static.php:196
+#: includes/abpet_static.php:197
 msgid ""
 "Note : Here you can create and manage Event brands, manufacturers, or "
 "service providers. You can assign  brand to each Event while creating or "
@@ -2614,7 +2607,7 @@ msgid ""
 "to a post may affect the existing configuration."
 msgstr ""
 
-#: includes/abpet_static.php:198
+#: includes/abpet_static.php:199
 msgid ""
 "Note : Here you can create and manage Event features that help attendee "
 "understand the facilities and services available with each Event. Examples "
@@ -2625,7 +2618,7 @@ msgid ""
 "affect the existing configuration."
 msgstr ""
 
-#: includes/abpet_static.php:197
+#: includes/abpet_static.php:198
 msgid ""
 "Note : Here you can create and manage Event speakers with full profiles "
 "including bio, photo, designation, company, website, and social links. "
@@ -2634,7 +2627,7 @@ msgid ""
 "affect the existing configuration."
 msgstr ""
 
-#: includes/abpet_static.php:184
+#: includes/abpet_static.php:185
 msgid ""
 "Note : Here you can create and manage reusable seat plans that can be "
 "assigned to any Event multiple times. Instead of designing the same layout "
@@ -2649,7 +2642,7 @@ msgid ""
 "plan has a unique ID"
 msgstr ""
 
-#: includes/abpet_static.php:185
+#: includes/abpet_static.php:186
 msgid ""
 "Note : Here you can design and customize the entire seat layout according to "
 "your requirements. You can define the overall layout structure by setting "
@@ -2736,7 +2729,7 @@ msgid ""
 "dont want to show any Sub-title information for this Post."
 msgstr ""
 
-#: includes/abpet_static.php:189
+#: includes/abpet_static.php:190
 msgid ""
 "Note: Add extra services for products/equipment with your Event—import or "
 "set per Post (also usable globally); stock applies per Post, empty quantity "
@@ -2773,7 +2766,7 @@ msgid ""
 "name. "
 msgstr ""
 
-#: includes/abpet_static.php:178
+#: includes/abpet_static.php:179
 msgid ""
 "Note: Choose an image, icon, or emoji to represent this decoration item "
 "within the Seat Plan layout. Enter a name to identify the item while "
@@ -2811,7 +2804,7 @@ msgid ""
 "weekends."
 msgstr ""
 
-#: includes/abpet_static.php:200
+#: includes/abpet_static.php:201
 msgid ""
 "Note: Enter your company contact details here. This information is used as "
 "the organizer and sender identity on booking documents, invoices, PDF "
@@ -2836,7 +2829,7 @@ msgstr ""
 msgid "Note: Here You can change your details page template."
 msgstr ""
 
-#: includes/abpet_static.php:195
+#: includes/abpet_static.php:196
 msgid ""
 "Note: Here you can create and manage Event organizers, operators, or "
 "companies. You can assign  organizers to each Event while creating or "
@@ -2847,7 +2840,7 @@ msgid ""
 "configuration."
 msgstr ""
 
-#: includes/abpet_static.php:193
+#: includes/abpet_static.php:194
 msgid ""
 "Note: Here, you can add all of your Event Location, which can then be used "
 "across any Event . You can edit or delete them at any time. However, please "
@@ -3033,7 +3026,7 @@ msgid ""
 "website, helping it stand out and improve visual recognition."
 msgstr ""
 
-#: includes/abpet_static.php:188
+#: includes/abpet_static.php:189
 msgid ""
 "Note: Set a global date configuration for your Event  that can be reused "
 "across all posts"
@@ -3047,7 +3040,7 @@ msgid ""
 "multiple operation times for the same date.(optional)"
 msgstr ""
 
-#: includes/abpet_static.php:186
+#: includes/abpet_static.php:187
 msgid ""
 "Note: These are the main global settings for the plugin. Select the order "
 "statuses that count as a confirmed booking, then customize the dashboard "
@@ -3058,7 +3051,7 @@ msgid ""
 "changing any slug, save your permalinks from Settings → Permalinks."
 msgstr ""
 
-#: includes/abpet_static.php:201
+#: includes/abpet_static.php:202
 msgid ""
 "Note: These options control the global look of the plugin. Set the base and "
 "alternate theme colors, the default text color, the corner radius, and the "
@@ -3067,7 +3060,7 @@ msgid ""
 "your site."
 msgstr ""
 
-#: includes/abpet_static.php:199
+#: includes/abpet_static.php:200
 msgid ""
 "Note: These settings control the global image gallery used by events. Choose "
 "the Carousel Slider or Gallery / Masonry layout, then set how many images "
@@ -3076,7 +3069,7 @@ msgid ""
 "screen popup along with its own image indicator."
 msgstr ""
 
-#: includes/abpet_static.php:190
+#: includes/abpet_static.php:191
 msgid ""
 "Note: This is a flexibility global form system. Once you design the "
 "structure here, it serves as a global form. You can effortlessly import this "
@@ -3089,7 +3082,7 @@ msgid ""
 "close/continue  by this switch. By default sale will be  continue"
 msgstr ""
 
-#: includes/abpet_static.php:187
+#: includes/abpet_static.php:188
 msgid ""
 "Note: Use these switches to turn individual plugin features on or off across "
 "the entire site. When a feature is switched OFF, its menu, settings, and "
@@ -3102,14 +3095,14 @@ msgstr ""
 msgid "Note: You can add an icon, or emoji for this Feature(optional)."
 msgstr ""
 
-#: includes/abpet_static.php:191
+#: includes/abpet_static.php:192
 msgid ""
 "Note: You can set all Event-related FAQs here and use them globally across "
 "all Events. You can also import these FAQs into any individual Event and "
 "customize them as needed."
 msgstr ""
 
-#: includes/abpet_static.php:192
+#: includes/abpet_static.php:193
 msgid ""
 "Note: You can set all Event-related Term & Condition here and use them "
 "globally across all Event. You can also import these Term & Condition into "
@@ -3140,7 +3133,7 @@ msgid ""
 "attendees. "
 msgstr ""
 
-#: includes/abpet_static.php:170
+#: includes/abpet_static.php:171
 msgid "Nothing Found !"
 msgstr ""
 
@@ -3156,7 +3149,7 @@ msgstr ""
 msgid "Number of Post"
 msgstr ""
 
-#: includes/abpet_dependencies.php:185 includes/abpet_layout.php:209
+#: includes/abpet_dependencies.php:181 includes/abpet_layout.php:209
 msgid "OFF"
 msgstr ""
 
@@ -3176,7 +3169,7 @@ msgstr ""
 msgid "Offline"
 msgstr ""
 
-#: includes/abpet_dependencies.php:186 includes/abpet_layout.php:202
+#: includes/abpet_dependencies.php:182 includes/abpet_layout.php:202
 msgid "ON"
 msgstr ""
 
@@ -3209,11 +3202,11 @@ msgstr ""
 msgid "Online"
 msgstr ""
 
-#: et_templates/details_theme/default.php:87
+#: et_templates/details_theme/default.php:37
 msgid "Online / TBA"
 msgstr ""
 
-#: et_templates/details_theme/default.php:102
+#: et_templates/details_theme/default.php:101
 msgid "Open"
 msgstr ""
 
@@ -3284,11 +3277,11 @@ msgstr[1] ""
 msgid "Order / Event"
 msgstr ""
 
-#: includes/abpet_layout.php:1239
+#: includes/abpet_layout.php:1242
 msgid "Order Date"
 msgstr ""
 
-#: includes/abpet_layout.php:1251
+#: includes/abpet_layout.php:1254
 msgid "Order Date Between"
 msgstr ""
 
@@ -3296,7 +3289,7 @@ msgstr ""
 msgid "Order Filter"
 msgstr ""
 
-#: includes/abpet_layout.php:1296 includes/abpet_layout.php:1297
+#: includes/abpet_layout.php:1299 includes/abpet_layout.php:1300
 msgid "Order ID"
 msgstr ""
 
@@ -3312,11 +3305,11 @@ msgstr ""
 msgid "Order Loading........ !"
 msgstr ""
 
-#: includes/abpet_layout.php:1356
+#: includes/abpet_layout.php:1359
 msgid "Order Status"
 msgstr ""
 
-#: admin/abpet_admin.php:55 admin/abpet_dashboard.php:62
+#: admin/abpet_admin.php:48 admin/abpet_dashboard.php:62
 #: admin/abpet_documentation.php:169
 msgid "Orders"
 msgstr ""
@@ -3349,7 +3342,7 @@ msgid ""
 "demo data."
 msgstr ""
 
-#: includes/abpet_static.php:675
+#: includes/abpet_static.php:678
 msgid "Page already exists."
 msgstr ""
 
@@ -3373,7 +3366,7 @@ msgid ""
 "feature on the frontend. Get a key from the %s."
 msgstr ""
 
-#: admin/abpet_orders.php:125 includes/abpet_my_account.php:118
+#: admin/abpet_orders.php:125 includes/abpet_my_account.php:116
 msgid "Payment Method"
 msgstr ""
 
@@ -3394,34 +3387,28 @@ msgstr ""
 msgid "Permanent Deleting.........!"
 msgstr ""
 
-#: admin/abpet_post.php:118 admin/abpet_seat_plan.php:121
+#: admin/abpet_post.php:128 admin/abpet_seat_plan.php:121
 msgid "Permanent Remove : "
 msgstr ""
 
-#: admin/abpet_post.php:166
+#: admin/abpet_post.php:176
 msgid "Permanently removed. ..... !! "
 msgstr ""
 
-#: includes/abpet_static.php:361
+#: includes/abpet_static.php:364
 msgid "Phone"
 msgstr ""
 
-#: includes/abpet_layout.php:1152
+#: includes/abpet_layout.php:1154
 msgid "Phone :"
 msgstr ""
 
-#: admin/abpet_speaker.php:121
+#: admin/abpet_speaker.php:122
 msgid "Photo"
 msgstr ""
 
 #: admin/abpet_dashboard.php:540
 msgid "PHP"
-msgstr ""
-
-#: admin/abpet_configuration.php:756
-msgid ""
-"Pick a default foreground color shade for interactive typography labels "
-"inside button boundaries."
 msgstr ""
 
 #: admin/abpet_configuration.php:655
@@ -3438,26 +3425,26 @@ msgstr ""
 msgid "Please login to see your bookings."
 msgstr ""
 
-#: includes/abpet_static.php:203
+#: includes/abpet_static.php:204
 msgid "Please Login your account to Download/View ticket !"
 msgstr ""
 
-#: admin/abpet_configuration.php:1083 admin/abpet_post_configuration.php:103
+#: admin/abpet_configuration.php:1071 admin/abpet_post_configuration.php:103
 #: admin/abpet_post_configuration.php:313
 #: admin/abpet_post_configuration.php:324 admin/abpet_ticket.php:26
-#: includes/abpet_dependencies.php:229 includes/abpet_layout.php:297
+#: includes/abpet_dependencies.php:258 includes/abpet_layout.php:297
 msgid "Please Select"
 msgstr ""
 
-#: includes/abpet_layout.php:727 includes/abpet_layout.php:738
+#: includes/abpet_layout.php:729 includes/abpet_layout.php:740
 msgid "Please Select Event Date"
 msgstr ""
 
-#: includes/abpet_dependencies.php:230
+#: includes/abpet_dependencies.php:259
 msgid "Please Select Journey Date"
 msgstr ""
 
-#: includes/abpet_dependencies.php:231
+#: includes/abpet_dependencies.php:260
 msgid "Please Select Session Time"
 msgstr ""
 
@@ -3473,32 +3460,32 @@ msgstr ""
 msgid "Popup Image Indicator"
 msgstr ""
 
-#: includes/abpet_dependencies.php:289
+#: includes/abpet_dependencies.php:324
 msgid "Post"
 msgstr ""
 
-#: includes/abpet_dependencies.php:300 includes/abpet_dependencies.php:301
+#: includes/abpet_dependencies.php:335 includes/abpet_dependencies.php:336
 msgid "Post Image"
 msgstr ""
 
-#: includes/abpet_dependencies.php:288
+#: includes/abpet_dependencies.php:323
 msgid "Post Item:"
 msgstr ""
 
-#: includes/abpet_dependencies.php:286 includes/abpet_dependencies.php:287
-#: includes/abpet_dependencies.php:306
+#: includes/abpet_dependencies.php:321 includes/abpet_dependencies.php:322
+#: includes/abpet_dependencies.php:341
 msgid "Post List"
 msgstr ""
 
-#: admin/abpet_post.php:217
+#: admin/abpet_post.php:227
 msgid "Post List Loaded successfully...... !! "
 msgstr ""
 
-#: includes/abpet_dependencies.php:298
+#: includes/abpet_dependencies.php:333
 msgid "Post Not Found"
 msgstr ""
 
-#: includes/abpet_dependencies.php:299
+#: includes/abpet_dependencies.php:334
 msgid "Post Not found in Trash"
 msgstr ""
 
@@ -3522,7 +3509,7 @@ msgid "Previous Page"
 msgstr ""
 
 #: admin/abpet_additional.php:86 admin/abpet_ticket.php:154
-#: admin/abpet_ticket.php:201 et_templates/layout/registration.php:44
+#: admin/abpet_ticket.php:201 et_templates/layout/registration.php:46
 msgid "Price"
 msgstr ""
 
@@ -3576,7 +3563,7 @@ msgstr ""
 msgid "PRO Setup Guide"
 msgstr ""
 
-#: admin/abpet_speaker.php:167
+#: admin/abpet_speaker.php:171
 msgid "Profile URL"
 msgstr ""
 
@@ -3619,7 +3606,7 @@ msgid "Recent Orders"
 msgstr ""
 
 #: admin/abpet_post_configuration.php:49 admin/abpet_post_configuration.php:270
-#: et_templates/layout/related_item.php:21
+#: et_templates/layout/related_item.php:25
 msgid "Related Event"
 msgstr ""
 
@@ -3647,7 +3634,7 @@ msgstr ""
 msgid "Remove Last Col"
 msgstr ""
 
-#: includes/abpet_dependencies.php:302
+#: includes/abpet_dependencies.php:337
 msgid "Remove Post Image"
 msgstr ""
 
@@ -3668,11 +3655,11 @@ msgstr ""
 msgid "Reserve Quantity"
 msgstr ""
 
-#: admin/abpet_post.php:117
+#: admin/abpet_post.php:127
 msgid "Restore : "
 msgstr ""
 
-#: admin/abpet_post.php:201
+#: admin/abpet_post.php:211
 msgid "Restored successfully...... !! "
 msgstr ""
 
@@ -3680,11 +3667,11 @@ msgstr ""
 msgid "Restoring.........!"
 msgstr ""
 
-#: includes/abpet_dependencies.php:228
+#: includes/abpet_dependencies.php:257
 msgid "Return Date  Loading............."
 msgstr ""
 
-#: includes/abpet_layout.php:1107
+#: includes/abpet_layout.php:1109
 #: et_templates/layout/additional_services.php:71
 msgid "Returnable"
 msgstr ""
@@ -3713,11 +3700,11 @@ msgstr ""
 msgid "Sale continue?"
 msgstr ""
 
-#: admin/abpet_post.php:106
+#: admin/abpet_post.php:116
 msgid "Sale Off"
 msgstr ""
 
-#: admin/abpet_post.php:106
+#: admin/abpet_post.php:116
 msgid "Sale On"
 msgstr ""
 
@@ -3782,7 +3769,7 @@ msgstr ""
 
 #: admin/abpet_brand.php:129 admin/abpet_category.php:130
 #: admin/abpet_location.php:177 admin/abpet_organizer.php:130
-#: admin/abpet_speaker.php:250
+#: admin/abpet_speaker.php:253
 msgid "Saved Successfully !"
 msgstr ""
 
@@ -3794,7 +3781,7 @@ msgstr ""
 msgid "Saving.............!"
 msgstr ""
 
-#: et_templates/timeline/modern.php:14
+#: et_templates/layout/timeline.php:11
 msgid "Schedule"
 msgstr ""
 
@@ -3814,7 +3801,7 @@ msgstr ""
 msgid "Search address / place on the map"
 msgstr ""
 
-#: includes/abpet_dependencies.php:297
+#: includes/abpet_dependencies.php:332
 msgid "Search Post"
 msgstr ""
 
@@ -3822,7 +3809,7 @@ msgstr ""
 msgid "Seasonal and Early Bird discounts, globally or per event."
 msgstr ""
 
-#: et_templates/layout/registration.php:43
+#: et_templates/layout/registration.php:45
 msgid "Seat"
 msgstr ""
 
@@ -3888,15 +3875,11 @@ msgstr ""
 msgid "Seats"
 msgstr ""
 
-#: admin/abpet_configuration.php:776
-msgid "Section Background Color"
-msgstr ""
-
 #: admin/abpet_form.php:177
 msgid "Select"
 msgstr ""
 
-#: includes/abpet_layout.php:872
+#: includes/abpet_layout.php:874
 msgid "Select "
 msgstr ""
 
@@ -3906,7 +3889,7 @@ msgid ""
 "brand identity throughout the plugin panels."
 msgstr ""
 
-#: includes/abpet_layout.php:725 includes/abpet_layout.php:737
+#: includes/abpet_layout.php:727 includes/abpet_layout.php:739
 msgid "Select Event Date"
 msgstr ""
 
@@ -3918,7 +3901,7 @@ msgstr ""
 msgid "Select Location.."
 msgstr ""
 
-#: includes/abpet_layout.php:1358
+#: includes/abpet_layout.php:1361
 msgid "Select Order Status"
 msgstr ""
 
@@ -3994,12 +3977,6 @@ msgid ""
 "blocks across UI views."
 msgstr ""
 
-#: admin/abpet_configuration.php:763
-msgid ""
-"Set the default fill backdrop hexadecimal color value for transactional "
-"action trigger containers."
-msgstr ""
-
 #: admin/abpet_documentation.php:21
 msgid "Set up and start selling tickets in ~15 minutes."
 msgstr ""
@@ -4023,7 +4000,7 @@ msgid "Short Description"
 msgstr ""
 
 #: admin/abpet_brand.php:176 admin/abpet_category.php:178
-#: admin/abpet_organizer.php:176 admin/abpet_post.php:76
+#: admin/abpet_organizer.php:176 admin/abpet_post.php:86
 msgid "Shortcode"
 msgstr ""
 
@@ -4061,7 +4038,7 @@ msgstr ""
 
 #: admin/abpet_brand.php:172 admin/abpet_category.php:174
 #: admin/abpet_location.php:229 admin/abpet_organizer.php:172
-#: admin/abpet_post.php:72 admin/abpet_speaker.php:296
+#: admin/abpet_post.php:82 admin/abpet_speaker.php:299
 msgid "SI"
 msgstr ""
 
@@ -4089,7 +4066,11 @@ msgstr ""
 msgid "Slug (Optional)"
 msgstr ""
 
-#: admin/abpet_speaker.php:153
+#: admin/abpet_configuration.php:755
+msgid "Small Font Size"
+msgstr ""
+
+#: admin/abpet_speaker.php:156
 msgid "Social Links"
 msgstr ""
 
@@ -4097,7 +4078,7 @@ msgstr ""
 msgid "Sold"
 msgstr ""
 
-#: includes/abpet_layout.php:1031
+#: includes/abpet_layout.php:1033
 msgid "Sold !"
 msgstr ""
 
@@ -4110,7 +4091,7 @@ msgstr ""
 msgid "Sold Color"
 msgstr ""
 
-#: includes/abpet_layout.php:891
+#: includes/abpet_layout.php:893
 msgid "Sold Out !"
 msgstr ""
 
@@ -4122,11 +4103,11 @@ msgstr ""
 msgid "Something Wrong... Reload Page....!"
 msgstr ""
 
-#: includes/abpet_static.php:677
+#: includes/abpet_static.php:680
 msgid "Something Wrong...!"
 msgstr ""
 
-#: includes/abpet_static.php:206
+#: includes/abpet_static.php:207
 msgid "Sorry ! We can not find any Order in your criteria."
 msgstr ""
 
@@ -4170,7 +4151,7 @@ msgid ""
 "inquiries."
 msgstr ""
 
-#: admin/abpet_configuration.php:748
+#: admin/abpet_configuration.php:748 admin/abpet_configuration.php:756
 msgid ""
 "Specify the responsive scaling text size applied directly to interactive "
 "call-to-action control items."
@@ -4195,7 +4176,7 @@ msgstr ""
 msgid "Sub Title"
 msgstr ""
 
-#: et_templates/layout/registration.php:52
+#: et_templates/layout/registration.php:54
 msgid "Sub-Total"
 msgstr ""
 
@@ -4239,18 +4220,17 @@ msgstr ""
 msgid "Taxable"
 msgstr ""
 
-#: et_templates/details_theme/default.php:58
-#: et_templates/details_theme/default.php:65
-msgid "TBA"
-msgstr ""
-
 #: admin/abpet_post_configuration.php:101
 msgid "Template"
 msgstr ""
 
+#: et_templates/layout/term_condition.php:24
+msgid "Term & Condition"
+msgstr ""
+
 #: admin/abpet_configuration.php:210 admin/abpet_configuration.php:502
 #: admin/abpet_documentation.php:188 admin/abpet_post_configuration.php:64
-#: admin/abpet_tc.php:70 et_templates/layout/term_condition.php:20
+#: admin/abpet_tc.php:70
 msgid "Term & Conditions"
 msgstr ""
 
@@ -4328,6 +4308,10 @@ msgstr ""
 msgid "The WooCommerce product could not be linked to this event."
 msgstr ""
 
+#: includes/abpet_static.php:168
+msgid "This Event already Expired. please try another Event."
+msgstr ""
+
 #: includes/abpet_static.php:167
 msgid "This Event sale close shortly. please try another Event."
 msgstr ""
@@ -4378,7 +4362,7 @@ msgstr ""
 msgid "Ticket Name"
 msgstr ""
 
-#: et_templates/layout/total_price.php:21
+#: et_templates/layout/total_price.php:37
 msgid "Ticket Price : "
 msgstr ""
 
@@ -4387,7 +4371,7 @@ msgstr ""
 msgid "Ticket Type"
 msgstr ""
 
-#: admin/abpet_post.php:75
+#: admin/abpet_post.php:85
 msgid "Ticket Type & Qty"
 msgstr ""
 
@@ -4438,7 +4422,7 @@ msgstr ""
 msgid "Ticket types Saved Successfully..........!!"
 msgstr ""
 
-#: includes/abpet_function.php:391
+#: includes/abpet_function.php:402
 msgid "Ticket/Seat"
 msgstr ""
 
@@ -4446,7 +4430,7 @@ msgstr ""
 msgid "Ticket/Seat : "
 msgstr ""
 
-#: admin/abpet_admin.php:60 admin/abpet_documentation.php:170
+#: admin/abpet_admin.php:53 admin/abpet_documentation.php:170
 msgid "Ticket/Seat Plan"
 msgstr ""
 
@@ -4455,11 +4439,11 @@ msgid "Tickets Sold"
 msgstr ""
 
 #: admin/abpet_post_configuration.php:393
-#: et_templates/details_theme/default.php:64
+#: et_templates/details_theme/default.php:81
 msgid "Time"
 msgstr ""
 
-#: includes/abpet_layout.php:808
+#: includes/abpet_layout.php:810
 msgid "Time :"
 msgstr ""
 
@@ -4491,6 +4475,10 @@ msgstr ""
 msgid "To any range select"
 msgstr ""
 
+#: et_templates/layout/term_condition.php:23
+msgid "To be Continue"
+msgstr ""
+
 #: admin/abpet_seat_plan.php:160
 msgid "to Clone/Copy & range select"
 msgstr ""
@@ -4517,7 +4505,7 @@ msgstr ""
 
 #: admin/abpet_dashboard.php:236 admin/abpet_dashboard.php:256
 #: admin/abpet_dashboard.php:269 admin/abpet_dashboard.php:353
-#: includes/abpet_my_account.php:140
+#: includes/abpet_my_account.php:132
 msgid "Total"
 msgstr ""
 
@@ -4530,7 +4518,7 @@ msgstr ""
 msgid "Total %d"
 msgstr ""
 
-#: et_templates/layout/total_price.php:32
+#: et_templates/layout/total_price.php:48
 msgid "Total : "
 msgstr ""
 
@@ -4573,7 +4561,7 @@ msgstr ""
 #: admin/abpet_brand.php:193 admin/abpet_category.php:195
 #: admin/abpet_feature.php:186 admin/abpet_location.php:250
 #: admin/abpet_organizer.php:195 admin/abpet_seat_plan.php:613
-#: admin/abpet_seat_plan.php:801 admin/abpet_speaker.php:327
+#: admin/abpet_seat_plan.php:801 admin/abpet_speaker.php:330
 msgid "Trash : "
 msgstr ""
 
@@ -4624,6 +4612,10 @@ msgstr ""
 msgid "Type Wise Quantity"
 msgstr ""
 
+#: admin/abpet_configuration.php:215
+msgid "Typography"
+msgstr ""
+
 #: includes/abpet_layout.php:47
 msgid "Unavailable"
 msgstr ""
@@ -4638,7 +4630,7 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: includes/abpet_dependencies.php:294
+#: includes/abpet_dependencies.php:329
 msgid "Update Post"
 msgstr ""
 
@@ -4648,7 +4640,7 @@ msgid ""
 "event details page and speaker profile."
 msgstr ""
 
-#: includes/abpet_dependencies.php:305
+#: includes/abpet_dependencies.php:340
 msgid "Uploaded  Post"
 msgstr ""
 
@@ -4678,7 +4670,7 @@ msgstr ""
 msgid "Use Global Term & Conditions ?"
 msgstr ""
 
-#: includes/abpet_dependencies.php:303
+#: includes/abpet_dependencies.php:338
 msgid "Use image Post as featured image"
 msgstr ""
 
@@ -4696,7 +4688,7 @@ msgid ""
 "it. By default, this option is set to ON."
 msgstr ""
 
-#: includes/abpet_layout.php:1274 includes/abpet_layout.php:1276
+#: includes/abpet_layout.php:1277 includes/abpet_layout.php:1279
 msgid "User Name"
 msgstr ""
 
@@ -4708,7 +4700,7 @@ msgstr ""
 msgid "Value Option"
 msgstr ""
 
-#: admin/abpet_post.php:121 admin/abpet_seat_plan.php:118
+#: admin/abpet_post.php:131 admin/abpet_seat_plan.php:118
 msgid "View : "
 msgstr ""
 
@@ -4724,20 +4716,16 @@ msgstr ""
 msgid "View More"
 msgstr ""
 
-#: includes/abpet_hooks.php:200
+#: includes/abpet_hooks.php:115
 msgid "View More Date"
 msgstr ""
 
-#: includes/abpet_dependencies.php:295 includes/abpet_dependencies.php:296
+#: includes/abpet_dependencies.php:330 includes/abpet_dependencies.php:331
 msgid "View Post"
 msgstr ""
 
 #: admin/abpet_configuration.php:625
 msgid "Visible Popup?"
-msgstr ""
-
-#: admin/abpet_configuration.php:769
-msgid "Warning Color"
 msgstr ""
 
 #: admin/abpet_dashboard.php:562
@@ -4748,13 +4736,11 @@ msgstr ""
 msgid "WC Name"
 msgstr ""
 
-#: includes/abpet_static.php:205
+#: includes/abpet_static.php:206
 msgid "We see, this id are not valid !"
 msgstr ""
 
-#: admin/abpet_speaker.php:146 includes/abpet_function.php:356
-#: et_templates/speaker/default.php:77 et_templates/speaker/light.php:74
-#: et_templates/speaker/modern.php:66
+#: admin/abpet_speaker.php:148 includes/abpet_function.php:367
 msgid "Website"
 msgstr ""
 
@@ -4813,7 +4799,7 @@ msgstr ""
 msgid "WooCommerce  Installing.........Please Wait...............!!"
 msgstr ""
 
-#: includes/abpet_static.php:632
+#: includes/abpet_static.php:635
 msgid "WooCommerce activated successfully!"
 msgstr ""
 
@@ -4828,11 +4814,11 @@ msgid ""
 "reserved seats."
 msgstr ""
 
-#: includes/abpet_static.php:624
+#: includes/abpet_static.php:627
 msgid "WooCommerce installed and activated successfully!"
 msgstr ""
 
-#: includes/abpet_static.php:635
+#: includes/abpet_static.php:638
 msgid "WooCommerce is either not installed or already active."
 msgstr ""
 
@@ -4856,11 +4842,11 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/abpet_static.php:204
+#: includes/abpet_static.php:205
 msgid "You are not permitted to Download/View this ticket !"
 msgstr ""
 
-#: et_templates/layout/registration.php:20
+#: et_templates/layout/registration.php:22
 msgid "You can buy max ticket :"
 msgstr ""
 

@@ -473,38 +473,49 @@ window.abpet_image_selection = function ($this) {
     $(document).on('click', 'div.abpet_area .post_list .pagination_area button[data-page]', function () {
         let $this = jQuery(this);
         if (!$this.hasClass('abp_active')) {
-            let parent = $this.closest('.abpet_posts');
-            let target = parent.find('.post_list');
             let filter_args = {};
-            if (parent.find("[name='select_hidden_post_status']").length > 0) {
-                filter_args['status'] = parent.find("[name='select_hidden_post_status']").val();
-            }
             filter_args['page_number'] = parseInt($this.attr('data-page'));
-            if (parent.find("[name='page_item']").length > 0) {
-                filter_args['page_item'] = parseInt(parent.find("[name='page_item']").val());
-            }
-            if (target.length > 0) {
-                jQuery.ajax({
-                    type: 'POST', url: abpet_admin_data.ajax_url, data: {
-                        "action": "abpet_reload_post_list", "filter_args": filter_args, 'nonce': abpet_admin_data.nonce
-                    }, beforeSend: function () {
-                        abpet_spinner(parent);
-                        abpet_toast_msg(abpet_admin_data.msg.post_loading);
-                    }, success: function (response) {
-                        if (response.data && response.data.hasOwnProperty('html')) {
-                            target.html(response.data.html);
-                        }
-                        abpet_spinner_remove(parent);
-                        abpet_toast_msg(response.data.msg, response.data.type);
-                    }, error: function (xhr) {
-                        abpet_ajx_error(xhr, parent);
-                    }
-                });
-            } else {
-                parent.find('.post_tab').trigger('click');
-            }
+            abpet_load_post_list($this, filter_args)
         }
     });
+    $(document).on('abp_trigger', 'div.abpet_admin .abpet_posts [name="post_title"]', function () {
+        let $this = $(this);
+        let filter_args = {};
+        filter_args['post_title'] = $this.val();
+        abpet_load_post_list($this, filter_args)
+    });
+    function abpet_load_post_list($this, filter_args) {
+        let parent = $this.closest('.abpet_posts');
+        let target = parent.find('.post_list');
+
+        if (parent.find("[name='select_hidden_post_status']").length > 0) {
+            filter_args['status'] = parent.find("[name='select_hidden_post_status']").val();
+        }
+
+        if (parent.find("[name='page_item']").length > 0) {
+            filter_args['page_item'] = parseInt(parent.find("[name='page_item']").val());
+        }
+        if (target.length > 0) {
+            jQuery.ajax({
+                type: 'POST', url: abpet_admin_data.ajax_url, data: {
+                    "action": "abpet_reload_post_list", "filter_args": filter_args, 'nonce': abpet_admin_data.nonce
+                }, beforeSend: function () {
+                    abpet_spinner(parent);
+                    abpet_toast_msg(abpet_admin_data.msg.post_loading);
+                }, success: function (response) {
+                    if (response.data && response.data.hasOwnProperty('html')) {
+                        target.html(response.data.html);
+                    }
+                    abpet_spinner_remove(parent);
+                    abpet_toast_msg(response.data.msg, response.data.type);
+                }, error: function (xhr) {
+                    abpet_ajx_error(xhr, parent);
+                }
+            });
+        } else {
+            parent.find('.post_tab').trigger('click');
+        }
+    }
     //==========ticket config=================//
     abpet_parent.on('abp_trigger', '.ticket_configuration .add_new_hook', function () {
         abpet_ticket_type_selection();

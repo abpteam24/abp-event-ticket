@@ -16,14 +16,18 @@
             }
             if (!empty($infos) && is_string($infos)) {
                 ?>
-                <div class="_section_card_xs_w_full term_condition abpet_tc_panel">
-                    <h4 class="abp"><span class="_mar_r_xxs">🤝</span> <?php esc_html_e('Term & Conditions', 'abp-event-ticket'); ?></h4>
-                    <div class="_divider_xs"></div>
-                    <?php
-                        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-                        echo wp_kses_post(apply_filters('the_content', $infos));
-                    ?>
-                </div>
+                <section class="term_condition theme_card">
+                    <div class="card_head">
+                        <span class="card_head_icon _fs_h3">🤝</span>
+                        <div class="card_head_info">
+                            <label class="card_head_label"><?php esc_html_e( 'To be Continue', 'abp-event-ticket' ); ?></label>
+                            <h5 class="abp card_head_title"><?php esc_html_e( 'Term & Condition', 'abp-event-ticket' ); ?></h5>
+                        </div>
+                    </div>
+                    <div class="card_body">
+	                    <?php echo wp_kses_post( ABPET_Function::format_content( $infos ) ); ?>
+                    </div>
+                </section>
                 <?php
             }
         }

@@ -7,7 +7,7 @@ Requires PHP: 8.0
 Requires Plugins: woocommerce
 WC requires at least: 8.0
 WC tested up to: 9.4
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -427,49 +427,49 @@ No. The free plugin and most PRO features do not require ABP PDF Tools. It is re
 == Screenshots ==
 
 1. Admin Dashboard - store overview with today's sessions, orders, tickets sold, revenue, and the latest orders.
-2. Events - admin event list with published, private, and draft counts plus create, edit, clone, trash, and restore actions.
-3. Orders - booking and order list with ticket quantities, event sessions, order status, and check-in information.
-4. Ticket Types - reusable ticket type and decor item manager for VIP, business class, special, and other seat categories.
-5. Seat Plan Settings - configure rows, columns, background, cell size, and layout options for the seat plan designer.
-6. Seat Plan Designer - visual seat layout editor with entrance, stage, and numbered seats.
-7. Global Configuration - central settings screen for dates, services, attendee forms, PDF, CSV, email, taxonomies, discounts, and partial payments.
-8. Feature ON/OFF - site-wide switches to enable or disable individual plugin features.
-9. Global Dates - default date format, time format, buffer time, and advance booking window.
-10. Global Additional Services - reusable paid add-ons such as parking, meal packages, VIP lounge access, and event merchandise.
-11. Global Attendee Form - flexible form builder for attendee details that can be imported into any event.
-12. Global Locations - manage reusable event locations and copy their shortcodes.
-13. Add Location - create or edit a location with name, address, and optional slug.
-14. Global Categories - manage event categories and copy category shortcodes.
-15. Add Category - create or edit an event category with name, slug, and description.
-16. Global Organizers - manage event organizers and copy organizer shortcodes.
-17. Add Organizer - create or edit an organizer with name, slug, and description.
-18. Global Brands - manage event brands and copy brand shortcodes.
-19. Add Brand - create or edit a brand with name, slug, and description.
-20. Add Feature - create a feature item with an icon or emoji, title, and value.
-21. Global Features - manage reusable event features that can be assigned to any event.
-22. Global Speakers - manage speaker profiles with photo, bio, designation, company, website, and social links.
-23. Global FAQs - create site-wide FAQ items that can be imported into individual events.
-24. Global Terms & Conditions - write reusable terms that can be imported and customized per event.
-25. Event General - event title, icon, SKU, sub-title, short description, type, capacity, location, category, organizer, and brand.
-26. Event Ticket & Price - ticket type, quantity, pricing, seat plan, and minimum and maximum quantity per order.
-27. Event Multiple Ticket Types - enable multiple ticket types and configure each ticket name, description, price, and reserved quantity.
-28. Event Dates - single or periodic date configuration with date, time, and booking availability.
-29. Event Periodic Dates - recurring session dates and times shown on the frontend schedule.
-30. Event Additional Services - enable paid add-ons for the event and manage price, stock, and maximum quantity.
-31. Event Attendee Form - enable the attendee form and manage per-event form fields.
-32. Event Speakers - search and assign one or more global speakers to the event.
-33. Event Related Events - select related events to display on the event details page.
-34. Event Timeline - build an event schedule with registration, opening, breaks, sessions, and closing items.
-35. Event Features - add or import features that display with the event on the frontend.
-36. Event FAQs - enable FAQs and import global items or add event-specific questions.
-37. Event Terms & Conditions - enable terms and import global terms or write event-specific conditions.
-38. Frontend Events - event listing with search plus category, location, organizer, brand, and speaker filters.
-39. Frontend Event Cards with Features - event listing with feature badges, descriptions, and booking buttons.
-40. Frontend Event Grid - multi-column event grid with organizers, categories, and minimum prices.
-41. Frontend Event Prices - event listing with minimum price display and Book Now actions.
-42. Frontend Event Details - event hero, organizer, attendees, description, date selector, timeline, speakers, FAQs, terms, seat plan, and booking form.
-43. Frontend Event Highlights - event highlights, FAQ, timeline, booking form, and seat selection sections.
-44. Frontend Ticket Booking - booking page with schedule, ticket types, seat availability, additional services, attendee information, and order summary.
+2. Global Configuration - central settings hub for reusable ticket types, seat plans, dates, services, attendee forms, taxonomies, and display options.
+3. Feature ON/OFF - site-wide switches to enable or disable individual plugin features.
+4. Global Dates - default date format, time format, booking buffer, and advance booking window.
+5. Global Additional Services - reusable paid add-ons such as parking, meal packages, VIP lounge access, and event merchandise.
+6. Global Attendee Form - flexible form builder for attendee details that can be imported into any event.
+7. Global Locations - manage reusable event locations and copy their shortcodes.
+8. Global Event Types - manage reusable event types with images and details.
+9. Global Organizers - manage event organizers and copy their shortcodes.
+10. Global Brands - manage event brands and copy their shortcodes.
+11. Global Features - manage reusable event features with icon, title, and value.
+12. Global Speakers - manage speaker profiles with photo, bio, designation, company, website, and social links.
+13. Global FAQs - create site-wide FAQ items that can be imported into individual events.
+14. Global Terms & Conditions - write reusable terms that can be imported and customized per event.
+15. Global Slider - configure reusable gallery and slider images for event pages.
+16. Global Contact Information - store phone, email, address, and social contact details used across event pages.
+17. Global CSS Properties - add custom CSS for the plugin's frontend and admin screens.
+18. Ticket Types - reusable ticket type manager for VIP, business class, special, and other seat categories.
+19. Seat Plan Designer - drag-and-drop seat editor with rows, columns, stage, entrance, and numbered seats.
+20. Seat Plan View Mode - preview how a seat plan is displayed before assigning it to an event.
+21. Events - event list with status filters, pagination, and create, edit, clone, trash, and restore actions.
+22. Event General - event title, icon, SKU, sub-title, short description, type, capacity, location, category, organizer, and brand.
+23. Event Ticket - single ticket type with price, quantity, seat plan, and minimum and maximum quantity per order.
+24. Event Multiple Ticket Types - enable multiple ticket types and configure each name, description, price, and reserved quantity.
+25. Event Seat Plan - assign ticket types to seats and configure seat availability for the event.
+26. Event Periodic Dates - recurring date and time schedule with booking availability.
+27. Event Specific Dates - one-off date and time configuration with booking availability.
+28. Event Additional Services - enable paid add-ons for the event and set price, stock, and maximum quantity.
+29. Event Attendee Form - enable the attendee form and manage the form fields for the event.
+30. Event Timeline - build a schedule with registration, opening, breaks, sessions, and closing items.
+31. Event Speakers - search and assign one or more global speakers to the event.
+32. Event Features - add or import features that display with the event on the frontend.
+33. Event FAQs - enable FAQs and import global items or add event-specific questions.
+34. Event Terms & Conditions - enable terms and import global terms or write event-specific conditions.
+35. Event Related Events - select related events to display on the event details page.
+36. Orders - booking and order list with ticket quantities, event sessions, order status, and totals.
+37. Frontend Event List - event grid with search plus category, location, organizer, brand, and speaker filters.
+38. Frontend Booking - booking page with event cards, ticket selection, and booking buttons.
+39. Frontend Single Event Booking - single event booking with seat plan, date selection, and ticket quantity.
+40. Frontend Event Details - default template with event hero, organizer, description, dates, timeline, speakers, FAQs, terms, and booking form.
+41. Frontend Event Details Light - light template with the event content, speakers, timeline, and booking form.
+42. Frontend Event Details Modern - modern template with the event content, speakers, timeline, and booking form.
+43. Frontend Event Details with Seat Plan - default template showing reserved seating and seat selection.
+44. My Account Bookings - customer booking history in the WooCommerce My Account area.
 
 == Need help or have suggestions? ==
 If you need any further assistance or support, please contact us through the [ðŸŽ« support form](https://abp-team.com/support-desk/). We welcome your suggestions, so feel free to tell us anything we can improve in the plugin.
@@ -482,6 +482,15 @@ If you need any further assistance or support, please contact us through the [ðŸ
 
 
 == Changelog ==
+= 1.1.0 =
+
+* Major design update across the plugin admin and frontend screens.
+* Minor bug fixes and polish.
+* Updated WordPress.org screenshots.
+* Version moved to 1.1.0.
+
+Released: December 6 2026
+
 = 1.0.6 =
 
 *Update read me txt.
@@ -555,6 +564,10 @@ Released: September 13, 2026
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+
+Major design update, minor bug fixes, and refreshed WordPress.org screenshots. Version moved to 1.1.0.
 
 = 1.0.6 =
 

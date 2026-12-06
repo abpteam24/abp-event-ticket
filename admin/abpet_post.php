@@ -26,7 +26,7 @@
 				$filter_args['status'] = $status;
 				?>
                 <div class="abpet_posts _section_card">
-                    <div class="_fj_between_f_wrap">
+                    <div class="_fj_between_f_wrap_fa_center">
                         <div class="_group_content">
                             <input type="hidden" name="select_hidden_post_status" value="<?php echo esc_attr( $status ); ?>"/>
                             <button type="button" class="_btn_light_active_xs <?php echo esc_attr( $status == 'all' ? 'abp_active' : '' ); ?>" data-href="<?php echo esc_url( ABPET_Function::build_url( 'posts', [ 'status' => 'all' ] ) ); ?>"><?php esc_html_e( 'All', 'abp-event-ticket' ); ?> ( <?php echo esc_html( $total_posts ); ?> )</button>
@@ -35,6 +35,7 @@
                             <button type="button" class="_btn_light_active_xs <?php echo esc_attr( $status == 'draft' ? 'abp_active' : '' ); ?>" data-href="<?php echo esc_url( ABPET_Function::build_url( 'posts', [ 'status' => 'draft' ] ) ); ?>"><?php esc_html_e( 'Draft', 'abp-event-ticket' ); ?> ( <?php echo esc_html( $total_draft ); ?> )</button>
                             <button type="button" class="_btn_light_active_xs <?php echo esc_attr( $status == 'trash' ? 'abp_active' : '' ); ?>" data-href="<?php echo esc_url( ABPET_Function::build_url( 'posts', [ 'status' => 'trash' ] ) ); ?>"><?php esc_html_e( 'Trash', 'abp-event-ticket' ); ?> ( <?php echo esc_html( $total_trash ); ?> )</button>
                         </div>
+	                    <?php ABPET_Layout::filter_post_list('',true); ?>
                         <a class="_btn_navy_blue_xs" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . ABPET_Function::get_cpt() ) ); ?>">
 							<?php ABPET_Static::svg( 'plus' );
 								esc_html_e( 'Add New Event', 'abp-event-ticket' ); ?>
@@ -60,10 +61,19 @@
 				$filters['status']         = $status;
 				$filters['posts_per_page'] = $limit;
 				$filters['paged']          = $page_number;
+				$post_title = $filter_args['post_title'] ?? '';
+				$post_title = is_string($post_title) ? trim($post_title) : '';
+				if ($post_title !== '') {
+					$filters['post_title'] = $post_title;
+				}
 				//echo '<pre>';print_r($filters);echo '</pre>';
 				$post_ids = ABPET_Query::get_post_id( $filters );
 				if ( ! empty( $post_ids ) && sizeof( $post_ids ) > 0 ) {
-					$total_post   = sizeof( ABPET_Query::get_post_id( [ 'status' => $status ] ) );
+					$count_filters = ['status' => $status];
+					if ($post_title !== '') {
+						$count_filters['post_title'] = $post_title;
+					}
+					$total_post   = sizeof( ABPET_Query::get_post_id( $count_filters) );
 					$new_post_url = admin_url( 'post-new.php?post_type=' . $cpt );
 					?>
                     <table class="abp">

@@ -39,7 +39,7 @@
                     <div class="dash_hero_main">
                         <div class="dash_hero_text">
                             <span class="dash_hero_date"><i class="far fa-calendar-alt"></i> <?php echo esc_html( ABPET_Function::date_format( current_time( 'Y-m-d' ) ) ); ?></span>
-                            <h2>
+                            <h2 class="abp">
 								<?php
 									/* translators: %s: current user display name. */
 									printf( esc_html__( 'Welcome back, %s!', 'abp-event-ticket' ), esc_html( $name ) );
@@ -81,10 +81,10 @@
 					<?php foreach ( $cards as $card ) { ?>
                         <a class="dash_kpi" href="<?php echo esc_url( $card[4] ); ?>">
                             <span class="dash_kpi_icon <?php echo esc_attr( $card[0] ); ?>"><i class="<?php echo esc_attr( $card[1] ); ?>"></i></span>
-                            <span class="dash_kpi_body">
-                                <span class="dash_kpi_value"><?php echo esc_html( $card[2] ); ?></span>
+                            <div class="dash_kpi_body">
+                                <h4 class="abp"><?php echo esc_html( $card[2] ); ?></h4>
                                 <span class="dash_kpi_label"><?php echo esc_html( $card[3] ); ?></span>
-                            </span>
+                            </div>
                         </a>
 					<?php } ?>
                 </div>
@@ -94,7 +94,7 @@
 				?>
                 <div class="dash_card">
                     <div class="dash_card_head">
-                        <h4 class="abp_color_theme_gap_xs"><i class="fas fa-calendar-day"></i> <?php esc_html_e( "Today's Sessions", 'abp-event-ticket' ); ?></h4>
+                        <h5 class="abp_color_theme_gap_xs"><i class="fas fa-calendar-day"></i> <?php esc_html_e( "Today's Sessions", 'abp-event-ticket' ); ?></h5>
                         <a class="_btn_light_theme_xs" href="<?php echo esc_url( ABPET_Function::build_url( 'orders' ) ); ?>"><?php esc_html_e( 'View All', 'abp-event-ticket' ); ?> <i class="fas fa-angle-right"></i></a>
                     </div>
                     <div class="dash_card_body dash_card_body_plain">
@@ -168,7 +168,7 @@
 				?>
                 <div class="dash_card">
                     <div class="dash_card_head">
-                        <h4 class="abp_color_theme_gap_xs"><i class="fas fa-bolt"></i> <?php esc_html_e( 'Quick Actions', 'abp-event-ticket' ); ?></h4>
+                        <h6 class="abp_color_theme_gap_xs"><i class="fas fa-bolt"></i> <?php esc_html_e( 'Quick Actions', 'abp-event-ticket' ); ?></h6>
                     </div>
                     <div class="dash_card_body">
                         <div class="dash_action_grid">
@@ -193,7 +193,7 @@
 				?>
                 <div class="dash_card dash_orders_card">
                     <div class="dash_card_head ">
-                        <h4 class="abp_color_theme_gap_xs"><i class="fas fa-receipt"></i> <?php esc_html_e( 'Recent Orders', 'abp-event-ticket' ); ?></h4>
+                        <h5 class="abp_color_theme_gap_xs"><i class="fas fa-receipt"></i> <?php esc_html_e( 'Recent Orders', 'abp-event-ticket' ); ?></h5>
                         <div class="_group_content">
                             <button type="button" class="_btn_light_theme_xs abp_active dash_order_tab" data-dtab="recent"><i class="fas fa-list-ul"></i> <?php esc_html_e( 'Last 10 Orders', 'abp-event-ticket' ); ?></button>
                             <button type="button" class="_btn_light_theme_xs dash_order_tab" data-dtab="today"><i class="fas fa-calendar-day"></i> <?php esc_html_e( "Today's Orders", 'abp-event-ticket' ); ?></button>
@@ -524,7 +524,7 @@
 				?>
                 <div class="dash_card">
                     <div class="dash_card_head">
-                        <h4 class="abp_color_theme_gap_xs"><i class="fas fa-server"></i> <?php esc_html_e( 'System Status', 'abp-event-ticket' ); ?></h4>
+                        <h6 class="abp_color_theme_gap_xs"><i class="fas fa-server"></i> <?php esc_html_e( 'System Status', 'abp-event-ticket' ); ?></h6>
                     </div>
                     <div class="dash_card_body dash_card_body_plain">
                         <div class="dash_kv_list">
@@ -639,7 +639,7 @@
 				?>
                 <div class="dash_card">
                     <div class="dash_card_head">
-                        <h4 class="abp_color_theme_gap_xs"><i class="fas fa-layer-group"></i> <?php esc_html_e( 'Content Breakdown', 'abp-event-ticket' ); ?></h4>
+                        <h6 class="abp_color_theme_gap_xs"><i class="fas fa-layer-group"></i> <?php esc_html_e( 'Content Breakdown', 'abp-event-ticket' ); ?></h6>
                     </div>
                     <div class="dash_card_body">
                         <div class="dash_bar">

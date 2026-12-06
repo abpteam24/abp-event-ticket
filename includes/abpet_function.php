@@ -100,6 +100,17 @@
 			public static function speaker_label() { return ( ABPET_Configuration['speaker_label'] ?? null ) ?: __( 'Speaker', 'abp-event-ticket' ); }
 			public static function speaker_slug() { return ( ABPET_Configuration['speaker_slug'] ?? null ) ?: 'speaker'; }
 			public static function speaker_value( $id ) { return ( ABPET_Speaker[ $id ]['label'] ?? null ) ?: $id; }
+			public static function format_content( $content ): string {
+				if ( trim( $content ) === '' ) {
+					$content = html_entity_decode( $content );
+					$content     = (string) $content;
+					$content = wptexturize( $content );
+					$content = wpautop( $content );
+					$content = shortcode_unautop( $content );
+					$content = do_shortcode( $content );
+				}
+				return (string)  $content ;
+			}
 			/**
 			 * Icon/label map for the social networks a speaker can link to.
 			 *

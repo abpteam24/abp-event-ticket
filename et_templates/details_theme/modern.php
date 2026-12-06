@@ -7,7 +7,6 @@
 			return;
 		}
 		$post_infos = ABPET_Function::get_all_meta( $post_id );
-		$content    = get_post_field( 'post_content', $post_id );
 		$all_dates  = ABPET_Function::date( $post_id );
 		$time_infos = $post_infos['time_infos'] ?? [];
 		[ $all_dates, $start_date, $all_times, $start_time ] = ABPET_Function::event_schedule_selection( $all_dates, $time_infos );
@@ -25,11 +24,11 @@
 		?>
         <div id="abpet_area" class="abpet_area modern_theme">
             <div class="abp_container modern_banner">
-                <section class="hero_area">
+                <section class="hero_area theme_card grid_400">
 					<?php ABPET_Layout::post_thumb( $post_id ); ?>
                     <div class="hero_area_body">
 						<?php ABPET_Layout::hero_kicker( $post_infos, $upcoming_date ); ?>
-                        <h1 class="post_title"><?php ABPET_Layout::title( $post_infos ); ?></h1>
+                        <h1 class="abp post_title"><?php ABPET_Layout::title( $post_infos ); ?></h1>
 						<?php ABPET_Layout::sub_title( $post_infos ); ?>
                         <div class="_f_wrap_gap_xs">
 							<?php ABPET_Layout::capacity( $post_infos );
@@ -52,41 +51,24 @@
                         </div>
 					<?php } ?>
 					<?php if ( $sale_continue === 'on' ) { ?>
-                        <div class="post_top_filter"><?php ABPET_Layout::start_date( $all_dates, $start_date, $all_times, $time_infos, $post_id, $start_time );
+                        <div class="post_top_filter">
+                            <?php ABPET_Layout::start_date( $all_dates, $start_date, $all_times, $time_infos, $post_id, $start_time );
 								ABPET_Layout::start_time( $form_data ); ?></div>
 						<?php do_action( 'abpet_registration', $post_infos, $form_data ); ?>
 					<?php } else {
 						ABPET_Layout::layout_warning_info( 'sale_close_msg' );
 					} ?>
                 </div>
-				<?php do_action( 'abpet_map', $post_infos, $post_id, 'modern' ); ?>
-				<?php do_action( 'abpet_timeline', $post_infos, $post_id, 'modern' ); ?>
-				<?php do_action( 'abpet_speaker', $post_infos, $post_id, 'modern' ); ?>
-				<?php if ( ! empty( $content ) ) { ?>
-                    <div class="abp_row">
-                        <div class="_col_12">
-                            <div class="the_post_content"><?php echo wp_kses_post( apply_filters( 'the_content', $content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter 'the_content'. ?></div>
-                        </div>
-                    </div>
-				<?php } ?>
-                <div class="abp_row">
-                    <div class="_f_equal_f_wrap_gap_w_full">
-                        <div class="abpet_details_column">
-							<?php do_action( 'abpet_faq', $post_infos ); ?>
-                        </div>
-                        <div class="abpet_details_column">
-							<?php do_action( 'abpet_term_condition', $post_infos ); ?>
-                        </div>
-                    </div>
+                <div class="default_theme_content">
+					<?php ABPET_Layout::the_content( $post_id ); ?>
+					<?php do_action( 'abpet_timelines', $post_infos['abpet_timeline'] ?? [] ); ?>
+					<?php do_action( 'abpet_maps', $post_infos ); ?>
+					<?php do_action( 'abpet_speakers', $post_infos['speaker'] ?? '' ); ?>
+					<?php do_action( 'abpet_faq', $post_infos ); ?>
+					<?php do_action( 'abpet_term_condition', $post_infos ); ?>
                 </div>
-				<?php if ( empty( $post_infos['abpet_slider'] ) ) { ?>
-                    <div class="abp_row">
-                        <div class="_col_12"><?php do_action( 'abpet_slider', $post_infos['abpet_slider'] ?? [] ); ?></div>
-                    </div>
-				<?php } ?>
-                <div class="abp_row">
-                    <div class="_col_12"><?php do_action( 'abpet_related_item', $post_infos['related_item'] ?? '', $post_id ); ?></div>
-                </div>
+				<?php do_action( 'abpet_slider', ( $post_infos['abpet_slider'] ?? [] ) ); ?>
+				<?php do_action( 'abpet_related_item', ( $post_infos['related_item'] ?? '' ), $post_id ); ?>
             </div>
         </div>
 		<?php

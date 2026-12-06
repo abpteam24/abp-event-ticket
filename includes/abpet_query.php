@@ -67,6 +67,7 @@
 				$organizer_id = $filters['organizer_id'] ?? null;
 				$brand_id = $filters['brand_id'] ?? null;
 				$speaker_id = $filters['speaker_id'] ?? null;
+				$title = $filters['post_title'] ?? null;
 				$meta_query = ['relation' => 'AND'];
 				// Category query
 				if (!empty($cat_id) && ABPET_Function::on_off('category')) {
@@ -85,7 +86,7 @@
 					$meta_query[] = ['key' => 'speaker', 'value' => '(^|,)' . absint($speaker_id) . '(,|$)', 'compare' => 'REGEXP'];
 				}
 				$order = strtoupper((string) ($filters['sort'] ?? 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
-				$all_data = get_posts(array(
+				$args = array(
 					'fields' => 'ids',
 					'post_type' => $post_type,
 					'posts_per_page' => $show,
@@ -95,7 +96,21 @@
 					'order' => $order,
 					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Meta query keys are fixed plugin strings.
 					'meta_query' => $meta_query
-				) + ABPET_Function::polylang_query_args());
+				);
+				$title_filter = null;
+				if (!empty($title)) {
+					$args['s'] = $title;
+					$args['suppress_filters'] = false;
+					$title_filter = function ($search) use ($title) {
+						global $wpdb;
+						return $wpdb->prepare(" AND {$wpdb->posts}.post_title LIKE %s ", '%' . $wpdb->esc_like($title) . '%');
+					};
+					add_filter('posts_search', $title_filter, 10, 1);
+				}
+				$all_data = get_posts($args+ ABPET_Function::polylang_query_args());
+				if ($title_filter !== null) {
+					remove_filter('posts_search', $title_filter, 10);
+				}
 				return array_unique($all_data);
 			}
 			public static function get_booking_query($filters = array(), $limit = 0, $offset = 0, $count = false): array|int|string {

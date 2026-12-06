@@ -12,7 +12,7 @@
 			public function load_orders(): void {
 				?>
                 <div class="abpet_orders _section_card">
-                    <h4 class="abp_title_gap_xs"><span>📋</span> <?php esc_html_e( 'Order Filter', 'abp-event-ticket' ); ?></h4>
+                    <h5 class="abp_title_gap_xs"><span>📋</span> <?php esc_html_e( 'Order Filter', 'abp-event-ticket' ); ?></h5>
                     <div class="_ov_initial_mar_t_xs">
                         <form class="abp_search_form" method="post" action="">
                             <div class="_form_inline">

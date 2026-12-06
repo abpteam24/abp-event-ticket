@@ -536,8 +536,8 @@
 				<?php
 			}
 			//=============================//
-			public static function title( $post_infos = [] ): void {
-				$post_id = absint( $post_infos['post_id'] ?? 0 );
+			public static function title( $post_infos = [], $post_id = '' ): void {
+				$post_id = absint( $post_infos['post_id'] ?? $post_id );
 				if ( ! empty( $post_id ) && $post_id > 0 ) {
 					$display_sku = $post_infos['display_sku'] ?? ABPET_Function::get_post_info( $post_id, 'display_sku', 'off' );
 					$post_sku    = $post_infos['post_sku'] ?? ABPET_Function::get_post_info( $post_id, 'post_sku' );
@@ -550,16 +550,27 @@
 					<?php }
 				}
 			}
-			public static function sub_title( $post_infos = [], $class = 'sub_title' ): void {
-				$post_id = absint( $post_infos['post_id'] ?? 0 );
+			public static function sub_title( $post_infos = [], $post_id = '' ): void {
+				$post_id = absint( $post_infos['post_id'] ?? $post_id );
 				if ( ABPET_Function::on_off( 'sub_title' ) && $post_id > 0 ) {
 					$value = $post_infos['sub_title'] ?? ABPET_Function::get_post_info( $post_id, 'sub_title' );
 					if ( ! empty( $value ) ) { ?>
-                        <p class="abp <?php echo esc_attr( $class ); ?>">
+                        <p class="abp sub_title">
 							<?php echo esc_html( $value ); ?>
                         </p>
 						<?php
 					}
+				}
+			}
+			public static function the_content( $post_id ): void {
+				if ( ! empty( $post_id ) && $post_id > 0 ) {
+					$content = get_post_field( 'post_content', $post_id );
+					if ( ! empty( $content ) ) { ?>
+                        <div class="the_post_content">
+							<?php // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+								echo wp_kses_post( apply_filters( 'the_content', $content ) ); ?>
+                        </div>
+					<?php }
 				}
 			}
 			public static function capacity( $post_infos = [], $class = 'publish' ): void {
@@ -582,21 +593,12 @@
 				?>
                 <div class="hero_area_kicker">
 					<?php if ( ! empty( $upcoming_date ) ) { ?>
-                        <span class="abp_tag theme">
-										<?php ABPET_Static::svg( 'date_1' ); ?>
-										<?php echo esc_html( ABPET_Function::date_format( $upcoming_date ) ); ?>
-                                    </span>
+                        <span class="abp_tag theme"><?php ABPET_Static::svg( 'date_1' ); ?><?php echo esc_html( ABPET_Function::date_format( $upcoming_date ) ); ?></span>
 					<?php } ?>
-					<?php if ( $is_on_sale ) { ?>
-                        <span class="abp_tag live">
-										<i class="fas fa-check-circle" aria-hidden="true"></i>
-										<?php esc_html_e( 'Booking Open', 'abp-event-ticket' ); ?>
-                                    </span>
+					<?php if ( $is_on_sale && !empty( $upcoming_date ) ) { ?>
+                        <span class="abp_tag live"><i class="fas fa-check-circle" aria-hidden="true"></i><?php esc_html_e( 'Booking Open', 'abp-event-ticket' ); ?></span>
 					<?php } else { ?>
-                        <span class="abpet_default_badge_off">
-										<i class="fas fa-times-circle" aria-hidden="true"></i>
-										<?php esc_html_e( 'Booking Closed', 'abp-event-ticket' ); ?>
-                                    </span>
+                        <span class="abp_tag off"><i class="fas fa-times-circle" aria-hidden="true"></i><?php esc_html_e( 'Booking Closed', 'abp-event-ticket' ); ?></span>
 					<?php } ?>
                 </div>
 				<?php
@@ -685,12 +687,12 @@
 					}
 				}
 			}
-			public static function description( $post_infos = [], $class = 'post_description' ): void {
+			public static function description( $post_infos = [] ): void {
 				$post_id = absint( $post_infos['post_id'] ?? 0 );
 				if ( ABPET_Function::on_off( 'post_des' ) && $post_id > 0 ) {
 					$value = $post_infos['post_description'] ?? ABPET_Function::get_post_info( $post_id, 'post_description' );
 					if ( ! empty( $value ) ) { ?>
-                        <div class="<?php echo esc_attr( $class ); ?>">
+                        <div class="post_description">
 							<?php self::load_more( $value ); ?>
                         </div>
 						<?php
@@ -722,7 +724,7 @@
 						// Too many dates for a dropdown: use the jQuery UI date picker.
 						?>
                         <label>
-                            <span class="_gap_xxs"><?php ABPET_Static::svg( 'date_1' ); ?><?php esc_html_e( 'Select Event Date', 'abp-event-ticket' ); ?><sup class="_color_required">*</sup></span>
+                            <span><?php ABPET_Static::svg( 'date_1' ); ?><?php esc_html_e( 'Select Event Date', 'abp-event-ticket' ); ?><sup class="_color_required">*</sup></span>
                             <input type="hidden" name="start_date" value="<?php echo esc_attr( $hidden_date ); ?>" required/>
                             <input id="start_date" type="text" value="<?php echo esc_attr( $visible_date ); ?>" class="_form_control" placeholder="<?php echo esc_attr( $now ); ?>" data-alert="<?php esc_attr_e( 'Please Select Event Date', 'abp-event-ticket' ); ?>" readonly required/>
                             <span class="fas fa-times date_close_icon" title="<?php esc_attr_e( 'Clear Date', 'abp-event-ticket' ); ?>"></span>
@@ -734,7 +736,7 @@
 						// session times the value carries both: "Y-m-d|H:i".
 						?>
                         <label>
-                            <span class="_gap_xxs"><?php ABPET_Static::svg( 'date_1' ); ?><?php esc_html_e( 'Select Event Date', 'abp-event-ticket' ); ?><sup class="_color_required">*</sup></span>
+                            <span><?php ABPET_Static::svg( 'date_1' ); ?><?php esc_html_e( 'Select Event Date', 'abp-event-ticket' ); ?><sup class="_color_required">*</sup></span>
                             <select id="abpet_start_date_select" name="start_date" class="_form_control" data-alert="<?php esc_attr_e( 'Please Select Event Date', 'abp-event-ticket' ); ?>" required>
 								<?php foreach ( $all_dates as $available_date ) {
 									$date_value = gmdate( 'Y-m-d', strtotime( $available_date ) );
@@ -766,7 +768,7 @@
 						}
 						?>
                         <label>
-                            <span class="_gap_xxs"><?php ABPET_Static::svg( 'date_1' ); ?><?php esc_html_e( 'Event Date', 'abp-event-ticket' ); ?></span>
+                            <span><?php ABPET_Static::svg( 'date_1' ); ?><?php esc_html_e( 'Event Date', 'abp-event-ticket' ); ?></span>
                             <input type="hidden" name="start_date" value="<?php echo esc_attr( $hidden_date ); ?>" required/>
 							<?php if ( $single_time !== '' ) { ?>
                                 <input type="hidden" name="session_time" value="<?php echo esc_attr( $single_time ); ?>"/>
@@ -827,7 +829,7 @@
 					//echo '<pre>';print_r($feature_ids);echo '</pre>'
 					?>
                     <div class="item_spec load_more">
-                        <div class="_f_wrap_gap_xxs">
+                        <div class="_f_wrap_gap_xs">
 							<?php
 								foreach ( $feature_ids as $fec_id ) {
 									$feature = ABPET_Feature[ $fec_id ] ?? null;
@@ -1159,16 +1161,17 @@
 				}
 			}
 			//=============================//
-			public static function filter_post_list(): void {
-				$label      = ABPET_Function::label();
-				$brand_icon = ABPET_Function::icon();
+			public static function filter_post_list( $post_id = '', $allow = false ): void {
+				$label       = ABPET_Function::label();
+				$brand_icon  = ABPET_Function::icon();
+				$allow_class = $allow ? 'abpet_allow' : '';
 				// echo '<pre>';print_r($configuration);echo '</pre>';
 				?>
                 <div class="_input_item abp_dropdown post_selection">
                     <label>
                         <span class="_gap_xxs"><?php ABPET_Layout::image_icon( $brand_icon ); ?><?php echo esc_html( $label ); ?></span>
-                        <input type="hidden" name="post_id" value=""/>
-                        <input type="text" class="_form_control_w_full" name="" placeholder="<?php echo esc_attr( $label ); ?>" value=""/>
+                        <input type="hidden" name="post_id" value="<?php echo esc_attr( $post_id ); ?>"/>
+                        <input type="text" class="_form_control_w_full <?php echo esc_attr( $allow_class ); ?>" name="post_title" placeholder="<?php echo esc_attr( $label ); ?>" value="<?php echo esc_attr( $post_id > 0 ? get_the_title( $post_id ) : '' ); ?>"/>
                     </label>
 					<?php if ( sizeof( ABPET_ids ) > 0 ) { ?>
                         <div class="dropdown_list">

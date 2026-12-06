@@ -16,21 +16,27 @@
 			$params['related']  = 'yes';
             $brand_icon=ABPET_Function::icon();
 			?>
-            <div class="abp_panel related_item_area">
-                <div class="_panel_head _fj_between">
-                    <h4 class="abp"><?php ABPET_Layout::image_icon($brand_icon);  ?><?php esc_html_e( 'Related Event', 'abp-event-ticket' ); ?></h4>
-                    <div class="_group_content">
-                        <h3 class="related_prev">🔙</h3>
-                        <h3 class="related_next">🔜</h3>
+            <section class="theme_card related_item_area">
+                <div class="card_head _fj_between pro">
+                    <div class="_gap_xs">
+                        <span class="card_head_icon _fs_h5"><?php ABPET_Layout::image_icon($brand_icon);  ?></span>
+                        <div class="card_head_info">
+                            <label class="card_head_label"><?php esc_html_e( 'Check More Event', 'abp-event-ticket' ); ?></label>
+                            <h5 class="abp card_head_title"><?php esc_html_e( 'Related Event', 'abp-event-ticket' ); ?></h5>
+                        </div>
+                    </div>
+                    <div class="_gap_xs">
+                        <h3 class="abp related_prev"><?php ABPET_Static::svg('prev'); ?></h3>
+                        <h3 class="abp related_next"><?php ABPET_Static::svg('next'); ?></h3>
                     </div>
                 </div>
-                <div class="_panel_body_xs ">
+                <div class="card_body ">
 					<?php
 						include_once ABPET_Function::template_path( 'list/default.php' );
 						do_action( 'abpet_default_template', $params );
 					?>
                 </div>
-            </div>
+            </section>
 			<?php
 		}
 	}, 10, 2 );
