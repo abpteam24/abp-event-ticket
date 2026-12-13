@@ -110,14 +110,14 @@
                                 <div class="_grid_400">
                                     <div class="dash_card">
                                         <div class="dash_card_body">
-                                            <p class="dash_body_lead">🟢 <?php esc_html_e( 'Switch ON (default)', 'abp-event-ticket' ); ?></p>
-                                            <p class="dash_body_text"><?php esc_html_e( 'The feature is active everywhere. You see its menus, its global lists, and its fields on the event edit page.', 'abp-event-ticket' ); ?></p>
+                                            <p class="dash_body_lead">🟢 <?php esc_html_e( 'Switch ON', 'abp-event-ticket' ); ?></p>
+                                            <p class="dash_body_text"><?php esc_html_e( 'The feature is active everywhere. You see its menus, its global lists, and its fields on the event edit page. Most features ship switched on; Remove All Data on Uninstall is the exception.', 'abp-event-ticket' ); ?></p>
                                         </div>
                                     </div>
                                     <div class="dash_card">
                                         <div class="dash_card_body">
                                             <p class="dash_body_lead">⚪ <?php esc_html_e( 'Switch OFF', 'abp-event-ticket' ); ?></p>
-                                            <p class="dash_body_text"><?php esc_html_e( 'The feature is completely hidden from the whole site — its menus, forms, and fields disappear. This keeps your admin screen clean and shows only what you use.', 'abp-event-ticket' ); ?></p>
+                                            <p class="dash_body_text"><?php esc_html_e( 'The feature is completely hidden from the whole site — its menus, forms, and fields disappear. This keeps your admin screen clean and shows only what you use. Saved data is kept, so switching it back ON restores the feature.', 'abp-event-ticket' ); ?></p>
                                         </div>
                                     </div>
                                 </div>
@@ -125,7 +125,7 @@
                                 <p class="dash_body_text">• <b><?php esc_html_e( 'Seat Plan', 'abp-event-ticket' ); ?></b> — <?php esc_html_e( 'turn OFF if you only sell tickets by quantity and never need reserved seating.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_text">• <b><?php esc_html_e( 'Category / Organizer / Brand', 'abp-event-ticket' ); ?></b> — <?php esc_html_e( 'turn OFF the ones you do not use to hide their menus and event fields.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_text">• <b><?php esc_html_e( 'Additional Services', 'abp-event-ticket' ); ?></b> — <?php esc_html_e( 'turn OFF if you have no extras (meals, merchandise) to sell.', 'abp-event-ticket' ); ?></p>
-                                <p class="dash_body_text">• <b><?php esc_html_e( 'Attendee Form (Custom Attendee)', 'abp-event-ticket' ); ?></b> — <?php esc_html_e( 'turn OFF if you do not need to collect attendee names/details at checkout.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text">• <b><?php esc_html_e( 'Attendee Form', 'abp-event-ticket' ); ?></b> — <?php esc_html_e( 'two switches share this label. The first controls the custom attendee form built on each event; the second, listed after Same Attendee, controls the global Attendee Form library. Turn them off if you do not need to collect attendee names/details at checkout.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_text">• <b><?php esc_html_e( 'FAQ / Terms & Conditions', 'abp-event-ticket' ); ?></b> — <?php esc_html_e( 'turn OFF if you do not need these blocks on the event page.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_text"><b><?php esc_html_e( 'Tip:', 'abp-event-ticket' ); ?></b> <?php esc_html_e( 'You can change the switches at any time. Turning a feature back ON restores its menus and event fields instantly, so feel free to experiment.', 'abp-event-ticket' ); ?></p>
                             </div>
@@ -151,13 +151,13 @@
                                     </div>
                                 </div>
                                 <p class="dash_body_lead">💡 <?php esc_html_e( 'What is a "Ticket Type"?', 'abp-event-ticket' ); ?></p>
-                                <p class="dash_body_text"><?php esc_html_e( 'A reusable category with a label, a color, an icon, and a seat prefix used for automatic numbering (e.g. VIP-01, B-01). Create them in Ticket/Seat Plan → Ticket Type List. Reuse them in many events and change the price per event.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text"><?php esc_html_e( 'A reusable category with a label, a color, an icon, and a seat prefix used for automatic numbering (e.g. VIP-1, B-1). Create them in Ticket/Seat Plan → Ticket Type List. Reuse them in many events and change the price per event.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_lead">🛠️ <?php esc_html_e( 'How to create a Seat Plan:', 'abp-event-ticket' ); ?></p>
-                                <p class="dash_body_text"><?php esc_html_e( 'Open Ticket/Seat Plan → press Add New Seat Plan, then drag and drop seats and other cells (entrance, aisle, window, stairs) to build your layout. Give it a name, assign ticket types to seats, and save. Reusable on any number of events.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text"><?php esc_html_e( 'Open Ticket/Seat Plan → press Add New Seat Plan, select a ticket type, then click cells to place seats. Use Others/Decor for entrance, aisle, window and other non-seat cells, drag a placed seat to copy it, and save. Reusable on any number of events.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_lead">💰 <?php esc_html_e( 'Where do prices go?', 'abp-event-ticket' ); ?></p>
-                                <p class="dash_body_text"><?php esc_html_e( 'Prices, quantities, reserved stock, and min/max per order are set per event (Event edit → Ticket Configuration). The global Ticket Type only defines the label and style; the price is decided on each event.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text"><?php esc_html_e( 'Prices, quantities, reserved stock, and min/max per order are set per event (Event edit → Ticket & Price). The global Ticket Type only defines the label and style; the price is decided on each event. For seat plans, seat quantities come from the plan and each ticket type is priced on the event.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_lead">⚙️ <?php esc_html_e( 'One or many ticket types?', 'abp-event-ticket' ); ?></p>
-                                <p class="dash_body_text"><?php esc_html_e( 'On the event edit page you can enable "Multiple Ticket Type" to sell several categories (Adult + Child + VIP) at once — or keep it off to sell a single ticket type per event.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text"><?php esc_html_e( 'While Multiple Ticket Type is switched ON globally, the event edit page lets you sell several categories (Adult + Child + VIP) at once — or keep it off per event to sell a single ticket type.', 'abp-event-ticket' ); ?></p>
                             </div>
                         </div>
                         <div class="dash_card">
@@ -193,8 +193,8 @@
                                 <h4 class="abp_color_theme_gap_xs">🔑<?php esc_html_e( 'Shortcodes you can place anywhere', 'abp-event-ticket' ); ?></h4>
                             </div>
                             <div class="dash_card_body">
-                                <p class="dash_body_text">• <code>[abpet-booking]</code> — <?php esc_html_e( 'full event listing with search, filters, ticket selection, and booking flow. Ideal for your Booking page.', 'abp-event-ticket' ); ?></p>
-                                <p class="dash_body_text">• <code>[abpet-post]</code> — <?php esc_html_e( 'event listing without the booking wrapper. Ideal for your Event List page.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text">• <code>[abpet-booking]</code> — <?php esc_html_e( 'full event listing with search, filters, ticket selection, and booking flow. Add post_id to show only that event booking card on any page.', 'abp-event-ticket' ); ?></p>
+                                <p class="dash_body_text">• <code>[abpet-post]</code> — <?php esc_html_e( 'event listing without the booking search form. Add post_id to render the full details page for that event in its saved template.', 'abp-event-ticket' ); ?></p>
                                 <p class="dash_body_text">• <code>[abpet-gallery]</code> — <?php esc_html_e( 'displays event images in a gallery or slider.', 'abp-event-ticket' ); ?></p>
                             </div>
                         </div>

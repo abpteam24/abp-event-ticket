@@ -1,11 +1,11 @@
 @charset "utf-8";
 /******************************************************************** Common section ************************************************/
 @media only screen and (min-width: 10px) {
-	div.abpet_admin {margin: 0 0 0 -20px;max-width: calc(100% + var(--et_gap));width: calc(100% + var(--et_gap));}
+	div.abpet_admin {margin: 0 0 0 var(--et_gap_neg);max-width: calc(100% + var(--et_gap));width: calc(100% + var(--et_gap));}
 	div.abpet_admin .dashboard_content {margin: var(--et_gap); display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: var(--et_gap_xs);}
-	div.abpet_admin .abp_notice {padding: var(--et_gap_xs);display: -webkit-flex;display: flex;-webkit-justify-content: space-between;justify-content: space-between;align-items: center;}
+	/*===========Notice==========*/
 	div.abp_notice {display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; align-items: center; padding: var(--et_gap_xs); gap: var(--et_gap_xs);}
-	div.abp_notice .notice_body{display: -webkit-flex; display: flex;  align-items: center;  gap: var(--et_gap);}
+	div.abp_notice .notice_body {display: -webkit-flex; display: flex; align-items: center; gap: var(--et_gap);-webkit-flex: 1; flex: 1; min-width: 0;}
 	div.abp_notice .notice_icon {-webkit-flex-shrink: 0; flex-shrink: 0; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; border-radius: var(--et_br_xl); background: rgba(234, 88, 12, 0.14); color: #C2410C; font-size: var(--et_fs_h2); padding: var(--et_gap_xs);}
 }
 /******************************************************************** Main menu section ************************************************/
@@ -47,7 +47,7 @@
 	div.abpet_admin .abpet_on_off .group_setting > .full_width,
 	div.abpet_admin .abpet_on_off .group_setting .full_width {-webkit-flex-basis: 100%; flex-basis: 100%;}
 	div.abpet_admin [class*="_form_control"] {max-width: max-content; min-width: 200px;}
-	div.abpet_admin .tax_speaker .wp-editor-wrap{width: 80%;}
+	div.abpet_admin .tax_speaker .wp-editor-wrap {width: 80%;}
 	@media only screen and (max-width: 782px) {
 		div.abpet_admin .setting_item {min-width: 0;}
 		div.abpet_admin [class*="_form_control"] {min-width: 0; max-width: 100%;}
@@ -79,7 +79,7 @@
 	div.selection_area .selection_item .fs-add {color: #CCC; margin: 0 0 0 var(--et_gap_xs);}
 	div.selection_area .selection_item:hover .fs-add {color: #378ADD;}
 	div.abpet_admin .selected_area {overflow: hidden; position: relative; width: 100%; margin: var(--et_gap_xxs) 0 0 0;}
-	div.selected_area .selected_list {gap: var(--et_gap_xxs); display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));}
+	div.selected_area .selected_list {gap: var(--et_gap_xxs); display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;}
 	div.selected_area .selected_item {display: -webkit-flex; display: flex; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; border-radius: var(--et_br); padding: var(--et_gap_xs); background: #FFF; border: 1px solid var(--et_color_border); gap: var(--et_gap_xxs);}
 	div.selected_area .item_remove {cursor: pointer; margin: 0 0 0 var(--et_gap_xs);}
 	div.abpet_admin .item_empty {padding: var(--et_gap_xs); color: #BBB; text-align: center;}
@@ -93,9 +93,9 @@
 	div.abpet_admin button.wp-color-result {width: 40px; height: 32px; margin: 0 !important; border-right: none; border-radius: var(--et_br) 0 0 var(--et_br); border-color: var(--et_color_border);}
 	div.abpet_admin .wp-picker-default {margin: 0 !important; border-left: none; border-radius: 0 var(--et_br) var(--et_br) 0; border-color: var(--et_color_border);}
 	/*=============================*/
-	#abpet_configuration div.abpet_admin{margin: 0;padding: 0;max-width: 100%;width: 100%;}
-	#abpet_configuration.global_cinfiguration .abp_tabs.tab_left{gap: var(--et_gap);}
-	#abpet_configuration.global_cinfiguration .abp_tabs.tab_left .tab_content{padding: 0;}
+	#abpet_configuration div.abpet_admin {margin: 0;padding: 0;max-width: 100%;width: 100%;}
+	#abpet_configuration.global_cinfiguration .abp_tabs.tab_left {gap: var(--et_gap);}
+	#abpet_configuration.global_cinfiguration .abp_tabs.tab_left .tab_content {padding: 0;}
 	#abpet_configuration .inside,
 	#abpet_configuration .form-section {margin: 0; padding: 0;}
 	#abpet_configuration .postbox-header {display: none;}
@@ -138,7 +138,6 @@
 /******************************************************************** Admin Header & Layout ************************************************/
 @media only screen and (min-width: 10px) {
 	div.abpet_admin .abpet_posts {overflow-x: auto; width: 100%;}
-	div.abpet_admin .abpet_posts table {min-width: 1000px;}
 	div.abpet_admin .tax_category table {text-align: left;}
 	@media only screen and (max-width: 782px) {
 		div.abpet_admin .admin_head {top: 46px; gap: var(--et_gap_xs); padding: var(--et_gap_xs);}
@@ -213,10 +212,8 @@
 	div.abpet_admin .dash_main,
 	div.abpet_admin .dash_side {display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; gap: var(--et_gap); min-width: 0;}
 	/*=====Card Base=====*/
-	div.abp_notice {display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; align-items: center; padding: var(--et_gap_xs); gap: var(--et_gap_xs);}
-	div.abp_notice .notice_icon {-webkit-flex-shrink: 0; flex-shrink: 0; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; border-radius: var(--et_br_xl); background: rgba(234, 88, 12, 0.14); color: #C2410C; font-size: var(--et_fs_h2); padding: var(--et_gap_xs);}
 	div.abpet_admin .dash_wc_setup {display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; gap: var(--et_gap); padding: var(--et_gap); background: #FFF7ED; border: 1px solid rgba(234, 88, 12, 0.22); border-radius: var(--et_br_xl); -webkit-box-shadow: var(--et_shadow_14); box-shadow: var(--et_shadow_14);}
-	div.abpet_admin .notice_body {-webkit-flex: 1; flex: 1; min-width: 0;}
+
 	div.abpet_admin .dash_card {background: #FFF; border: 1px solid rgba(15, 23, 42, 0.07); border-radius: var(--et_br_xl); -webkit-box-shadow: var(--et_shadow_14); box-shadow: var(--et_shadow_14); overflow: hidden;}
 	div.abpet_admin .dash_card_head {display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; gap: var(--et_gap_xs); padding: var(--et_gap_xs) var(--et_gap); border-bottom: 1px solid rgba(15, 23, 42, 0.07); background: var(--et_color_light);}
 	div.abpet_admin .dash_card_link {font-size: var(--et_fs); font-weight: 600; color: var(--et_color_theme); white-space: nowrap;}
